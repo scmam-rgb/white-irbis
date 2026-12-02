@@ -169,7 +169,7 @@ html[lang] .sl span,html[lang] .sl b{font-family:Oswald,"Arial Narrow",Arial,san
 @media (max-width:760px){.gal{grid-template-columns:1fr 1fr}.gal img:first-child{grid-column:1/-1;aspect-ratio:3/2}}
 </style>
 <style id="hero-edge">@media (min-width:901px){.hero{--tl:calc(max(0px,(100vw - 1120px)/2) + 20px)}.hero-media{left:calc(var(--tl) + 640px)!important}.hero .wrap>*{max-width:600px}.hero h1{font-size:min(9vw,120px)}html[lang="ru"] .hero h1{font-size:min(9vw,120px)}html[lang="en"] .hero h1{font-size:min(9vw,120px)}html[lang="hy"] .hero h1{font-size:min(7vw,92px)}}</style>
-<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.hero.on .hero-media video{opacity:1}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style></head>
+<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.hero.on .hero-media video{opacity:1}.svids{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.svids figure{margin:0}.svids video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#121212}.svids figcaption{font-size:15px;margin-top:8px;opacity:.85}@media(max-width:700px){.svids{grid-template-columns:1fr}}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style></head>
 <body>
 
 <header class="top"><div class="wrap">
@@ -196,12 +196,18 @@ html[lang] .sl span,html[lang] .sl b{font-family:Oswald,"Arial Narrow",Arial,san
 </dl></div></section>
 
 <section class="next" id="video"><div class="wrap">
-  <figure class="reel"><video src="vid/walk2.mp4" poster="img/walk2_poster.jpg" controls muted playsinline loop preload="metadata"></video></figure>
+  <figure class="reel"><video src="vid/redjacket.mp4" poster="img/redjacket_p.jpg" controls muted playsinline loop preload="metadata"></video></figure>
   <div>
     <span class="eyebrow"><span lang="ru">Как это</span><span lang="en">What it's like</span><span lang="hy">Ինչպես է</span></span>
     <h2 class="h2"><span lang="ru">Идём по снегу, а не в снегу</span><span lang="en">Walking on the snow, not in it</span><span lang="hy">Քայլում ենք ձյան վրայով, ոչ թե ձյան մեջ</span></h2>
     <p class="lead"><span lang="ru">Снегоступы распределяют вес, и там, где без них проваливаешься по колено, вы спокойно идёте вверх. По пути проводник рассказывает о местах, людях и истории Армении, о том, как устроены эти горы.</span><span lang="en">Snowshoes spread your weight, so where you'd sink to the knee you simply walk on. Along the way the guide tells you about the places, people and history of Armenia and how these mountains came to be.</span><span lang="hy">Ձնաքայլերը բաշխում են քաշը, և այնտեղ, որտեղ առանց դրանց մինչև ծնկները կխրվեիք, դուք հանգիստ քայլում եք վեր։ Ճանապարհին գիդը պատմում է վայրերի, մարդկանց և Հայաստանի պատմության մասին։</span></p>
   </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <span class="eyebrow"><span lang="ru">Как это происходит</span><span lang="en">How it goes</span><span lang="hy">Ինչպես է անցնում</span></span>
+  <h2 class="h2"><span lang="ru">Без постановки — как есть</span><span lang="en">No staging — just as it is</span><span lang="hy">Առանց բեմադրության՝ ինչպես կա</span></h2>
+  <div class="svids"><figure><video src="vid/deep.mp4" poster="img/deep_p.jpg" muted loop playsinline preload="none"></video><figcaption><span lang="ru">Свежий снег по колено — идём своей тропой</span><span lang="en">Knee-deep fresh snow — breaking our own trail</span><span lang="hy">Թարմ ձյուն մինչև ծնկներ՝ բացում ենք մեր արահետը</span></figcaption></figure><figure><video src="vid/walk2.mp4" poster="img/walk2_p.jpg" muted loop playsinline preload="none"></video><figcaption><span lang="ru">Группой вверх по склону</span><span lang="en">Up the slope as a group</span><span lang="hy">Խմբով լանջն ի վեր</span></figcaption></figure><figure><video src="vid/top.mp4" poster="img/top_p.jpg" muted loop playsinline preload="none"></video><figcaption><span lang="ru">Наверху: ветер, солнце и вид</span><span lang="en">At the top: wind, sun and views</span><span lang="hy">Վերևում՝ քամի, արև և տեսարան</span></figcaption></figure></div>
 </div></section>
 
 <section id="program"><div class="wrap">
@@ -298,5 +304,5 @@ html[lang] .sl span,html[lang] .sl b{font-family:Oswald,"Arial Narrow",Arial,san
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
 })();
 </script>
-<script>(function(){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hover=window.matchMedia('(hover:hover)').matches;var h=document.querySelector('.hero'),v=h&&h.querySelector('.hero-media video'),m=h&&h.querySelector('.hero-media');if(!v)return;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});h.classList.add('on')}function stop(){v.pause();h.classList.remove('on')}if(hover){h.addEventListener('mousemove',function(e){var r=m.getBoundingClientRect();if(e.clientX>=r.left){h.classList.contains('on')||play()}else if(h.classList.contains('on'))stop()});h.addEventListener('mouseleave',stop)}else if(!reduce){setTimeout(play,2500)}})();</script></body>
+<script>(function(){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hover=window.matchMedia('(hover:hover)').matches;var h=document.querySelector('.hero'),v=h&&h.querySelector('.hero-media video'),m=h&&h.querySelector('.hero-media');if(!v)return;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});h.classList.add('on')}function stop(){v.pause();h.classList.remove('on')}if(hover){h.addEventListener('mousemove',function(e){var r=m.getBoundingClientRect();if(e.clientX>=r.left){h.classList.contains('on')||play()}else if(h.classList.contains('on'))stop()});h.addEventListener('mouseleave',stop)}else if(!reduce){setTimeout(play,2500)}})();</script><script>(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;[].forEach.call(document.querySelectorAll('.svids video'),function(v){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.5}).observe(v)})})();</script></body>
 </html>

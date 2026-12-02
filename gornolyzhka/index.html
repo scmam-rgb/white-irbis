@@ -169,7 +169,7 @@ html[lang] .sl span,html[lang] .sl b{font-family:Oswald,"Arial Narrow",Arial,san
 @media (max-width:760px){.gal{grid-template-columns:1fr 1fr}.gal img:first-child{grid-column:1/-1;aspect-ratio:3/2}}
 </style>
 <style id="hero-edge">@media (min-width:901px){.hero{--tl:calc(max(0px,(100vw - 1120px)/2) + 20px)}.hero-media{left:calc(var(--tl) + 640px)!important}.hero .wrap>*{max-width:600px}.hero h1{font-size:min(9vw,120px)}html[lang="ru"] .hero h1{font-size:min(9vw,120px)}html[lang="en"] .hero h1{font-size:min(9vw,120px)}html[lang="hy"] .hero h1{font-size:min(7vw,92px)}}</style>
-<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.hero.on .hero-media video{opacity:1}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style></head>
+<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.hero.on .hero-media video{opacity:1}.svids{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.svids figure{margin:0}.svids video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#121212}.svids figcaption{font-size:15px;margin-top:8px;opacity:.85}@media(max-width:700px){.svids{grid-template-columns:1fr}}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style></head>
 <body>
 
 <header class="top"><div class="wrap">
@@ -206,6 +206,12 @@ html[lang] .sl span,html[lang] .sl b{font-family:Oswald,"Arial Narrow",Arial,san
       <li><span lang="ru">Запись к профессиональному инструктору, если встаёте на лыжи впервые</span><span lang="en">Booking with a professional instructor if you're new to skiing</span><span lang="hy">Գրանցում պրոֆեսիոնալ հրահանգչի մոտ, եթե առաջին անգամ եք դահուկ դնում</span></li>
     </ul>
   </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <span class="eyebrow"><span lang="ru">Как это происходит</span><span lang="en">How it goes</span><span lang="hy">Ինչպես է անցնում</span></span>
+  <h2 class="h2"><span lang="ru">Так выглядит наша суббота</span><span lang="en">This is our Saturday</span><span lang="hy">Այսպիսին է մեր շաբաթը</span></h2>
+  <div class="svids"><figure><video src="vid/v_first.mp4" poster="img/v_first_p.jpg" muted loop playsinline preload="none"></video><figcaption><span lang="ru">Первые шаги с инструктором</span><span lang="en">First steps with the instructor</span><span lang="hy">Առաջին քայլերը հրահանգչի հետ</span></figcaption></figure><figure><video src="vid/v_guide.mp4" poster="img/v_guide_p.jpg" muted loop playsinline preload="none"></video><figcaption><span lang="ru">Гид рядом на склоне</span><span lang="en">The guide next to you on the slope</span><span lang="hy">Գիդը ձեր կողքին լանջին</span></figcaption></figure><figure><video src="vid/v_gondola.mp4" poster="img/v_gondola_p.jpg" muted loop playsinline preload="none"></video><figcaption><span lang="ru">Вместе на подъёмнике</span><span lang="en">Together on the lift</span><span lang="hy">Միասին վերելակում</span></figcaption></figure></div>
 </div></section>
 
 <section id="program"><div class="wrap">
@@ -318,5 +324,5 @@ html[lang] .sl span,html[lang] .sl b{font-family:Oswald,"Arial Narrow",Arial,san
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
 })();
 </script>
-<script>(function(){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hover=window.matchMedia('(hover:hover)').matches;var h=document.querySelector('.hero'),v=h&&h.querySelector('.hero-media video'),m=h&&h.querySelector('.hero-media');if(!v)return;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});h.classList.add('on')}function stop(){v.pause();h.classList.remove('on')}if(hover){h.addEventListener('mousemove',function(e){var r=m.getBoundingClientRect();if(e.clientX>=r.left){h.classList.contains('on')||play()}else if(h.classList.contains('on'))stop()});h.addEventListener('mouseleave',stop)}else if(!reduce){setTimeout(play,2500)}})();</script></body>
+<script>(function(){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hover=window.matchMedia('(hover:hover)').matches;var h=document.querySelector('.hero'),v=h&&h.querySelector('.hero-media video'),m=h&&h.querySelector('.hero-media');if(!v)return;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});h.classList.add('on')}function stop(){v.pause();h.classList.remove('on')}if(hover){h.addEventListener('mousemove',function(e){var r=m.getBoundingClientRect();if(e.clientX>=r.left){h.classList.contains('on')||play()}else if(h.classList.contains('on'))stop()});h.addEventListener('mouseleave',stop)}else if(!reduce){setTimeout(play,2500)}})();</script><script>(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;[].forEach.call(document.querySelectorAll('.svids video'),function(v){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.5}).observe(v)})})();</script></body>
 </html>

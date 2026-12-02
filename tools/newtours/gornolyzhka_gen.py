@@ -15,7 +15,7 @@ head = re.sub(r'(og:description" content=")[^"]*', r'\1' + desc, head)
 head = head.replace('https://whiteirbis.am/dolmatur/', 'https://whiteirbis.am/gornolyzhka/')
 head = re.sub(r'(apple-mobile-web-app-title" content=")[^"]*', r'\1Горнолыжка', head)
 head = re.sub(r'(<meta name="description" content=")[^"]*', r'\1' + desc, head)
-extra = '<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.hero.on .hero-media video{opacity:1}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style>'
+extra = '<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.hero.on .hero-media video{opacity:1}.svids{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.svids figure{margin:0}.svids video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#121212}.svids figcaption{font-size:15px;margin-top:8px;opacity:.85}@media(max-width:700px){.svids{grid-template-columns:1fr}}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style>'
 head = head.replace('</head>', extra + '</head>')
 
 body_start = src[src.find('<body'):src.find('<section class="hero"')]
@@ -56,6 +56,12 @@ body = f'''
       <li>{t("Запись к профессиональному инструктору, если встаёте на лыжи впервые", "Booking with a professional instructor if you're new to skiing", "Գրանցում պրոֆեսիոնալ հրահանգչի մոտ, եթե առաջին անգամ եք դահուկ դնում")}</li>
     </ul>
   </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <span class="eyebrow">{t("Как это происходит", "How it goes", "Ինչպես է անցնում")}</span>
+  <h2 class="h2">{t("Так выглядит наша суббота", "This is our Saturday", "Այսպիսին է մեր շաբաթը")}</h2>
+  <div class="svids"><figure><video src="vid/v_first.mp4" poster="img/v_first_p.jpg" muted loop playsinline preload="none"></video><figcaption>{t("Первые шаги с инструктором", "First steps with the instructor", "Առաջին քայլերը հրահանգչի հետ")}</figcaption></figure><figure><video src="vid/v_guide.mp4" poster="img/v_guide_p.jpg" muted loop playsinline preload="none"></video><figcaption>{t("Гид рядом на склоне", "The guide next to you on the slope", "Գիդը ձեր կողքին լանջին")}</figcaption></figure><figure><video src="vid/v_gondola.mp4" poster="img/v_gondola_p.jpg" muted loop playsinline preload="none"></video><figcaption>{t("Вместе на подъёмнике", "Together on the lift", "Միասին վերելակում")}</figcaption></figure></div>
 </div></section>
 
 <section id="program"><div class="wrap">
@@ -156,7 +162,8 @@ script = script.replace("{ru:'Здравствуйте! Хочу на Долма
 script = script.replace("{ru:'Долма-тур — White Irbis',en:'Dolma tour — White Irbis',hy:'Տոլմա-տուր — White Irbis'}",
   "{ru:'Горнолыжка в субботу — White Irbis',en:'Saturday ski day — White Irbis',hy:'Դահուկներ շաբաթ օրը — White Irbis'}")
 assert 'Долма' not in script and 'Dolma' not in script
+SV_JS = "<script>(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;[].forEach.call(document.querySelectorAll('.svids video'),function(v){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.5}).observe(v)})})();</script>"
 HERO_JS = "<script>(function(){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hover=window.matchMedia('(hover:hover)').matches;var h=document.querySelector('.hero'),v=h&&h.querySelector('.hero-media video'),m=h&&h.querySelector('.hero-media');if(!v)return;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});h.classList.add('on')}function stop(){v.pause();h.classList.remove('on')}if(hover){h.addEventListener('mousemove',function(e){var r=m.getBoundingClientRect();if(e.clientX>=r.left){h.classList.contains('on')||play()}else if(h.classList.contains('on'))stop()});h.addEventListener('mouseleave',stop)}else if(!reduce){setTimeout(play,2500)}})();</script>"
-out = head + body_start + body + script.replace('</body>', HERO_JS + '</body>')
+out = head + body_start + body + script.replace('</body>', HERO_JS + SV_JS + '</body>')
 (R / 'gornolyzhka/index.html').write_text(out, encoding='utf-8')
 print('ok', len(out))
