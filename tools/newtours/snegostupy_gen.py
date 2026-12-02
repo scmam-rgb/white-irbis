@@ -15,7 +15,7 @@ head = re.sub(r'(og:description" content=")[^"]*', r'\1' + desc, head)
 head = head.replace('https://whiteirbis.am/dolmatur/', 'https://whiteirbis.am/snegostupy/')
 head = re.sub(r'(apple-mobile-web-app-title" content=")[^"]*', r'\1Снегоступы', head)
 head = re.sub(r'(<meta name="description" content=")[^"]*', r'\1' + desc, head)
-extra = '<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style>'
+extra = '<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.hero.on .hero-media video{opacity:1}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style>'
 head = head.replace('</head>', extra + '</head>')
 
 body_start = src[src.find('<body'):src.find('<section class="hero"')]
@@ -27,7 +27,7 @@ WA = src[src.find('<div class="msg">'):src.find('</dl>', src.find('<div class="m
 
 body = f"""
 <section class="hero" id="top">
-  <div class="hero-media" aria-hidden="true"><img src="img/silhouette.jpg" alt="" style="object-position:86% 50%"></div>
+  <div class="hero-media" aria-hidden="true"><img src="img/silhouette.jpg" alt="" style="object-position:86% 50%"><video src="vid/hero.mp4" muted loop playsinline preload="metadata"></video></div>
   <div class="wrap">
     <span class="alt">{t("Из Еревана · 1 день · зимний сезон", "From Yerevan · 1 day · winter season", "Երևանից · 1 օր · ձմեռային սեզոն")}</span>
     <h1>{t("Мы и <em>снегоступы</em>", "Us and <em>snowshoes</em>", "Մենք և <em>ձնաքայլեր</em>")}</h1>
@@ -138,6 +138,7 @@ script = script.replace("{ru:'Здравствуйте! Хочу на Долма
 script = script.replace("{ru:'Долма-тур — White Irbis',en:'Dolma tour — White Irbis',hy:'Տոլմա-տուր — White Irbis'}",
   "{ru:'Мы и снегоступы — White Irbis',en:'Us and snowshoes — White Irbis',hy:'Մենք և ձնաքայլեր — White Irbis'}")
 assert 'Долма' not in script and 'Dolma' not in script
-out = head + body_start + body + script
+HERO_JS = "<script>(function(){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hover=window.matchMedia('(hover:hover)').matches;var h=document.querySelector('.hero'),v=h&&h.querySelector('.hero-media video'),m=h&&h.querySelector('.hero-media');if(!v)return;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});h.classList.add('on')}function stop(){v.pause();h.classList.remove('on')}if(hover){h.addEventListener('mousemove',function(e){var r=m.getBoundingClientRect();if(e.clientX>=r.left){h.classList.contains('on')||play()}else if(h.classList.contains('on'))stop()});h.addEventListener('mouseleave',stop)}else if(!reduce){setTimeout(play,2500)}})();</script>"
+out = head + body_start + body + script.replace('</body>', HERO_JS + '</body>')
 (R / 'snegostupy/index.html').write_text(out, encoding='utf-8')
 print('ok', len(out))

@@ -169,7 +169,7 @@ html[lang] .sl span,html[lang] .sl b{font-family:Oswald,"Arial Narrow",Arial,san
 @media (max-width:760px){.gal{grid-template-columns:1fr 1fr}.gal img:first-child{grid-column:1/-1;aspect-ratio:3/2}}
 </style>
 <style id="hero-edge">@media (min-width:901px){.hero{--tl:calc(max(0px,(100vw - 1120px)/2) + 20px)}.hero-media{left:calc(var(--tl) + 640px)!important}.hero .wrap>*{max-width:600px}.hero h1{font-size:min(9vw,120px)}html[lang="ru"] .hero h1{font-size:min(9vw,120px)}html[lang="en"] .hero h1{font-size:min(9vw,120px)}html[lang="hy"] .hero h1{font-size:min(7vw,92px)}}</style>
-<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style></head>
+<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.hero.on .hero-media video{opacity:1}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style></head>
 <body>
 
 <header class="top"><div class="wrap">
@@ -179,7 +179,7 @@ html[lang] .sl span,html[lang] .sl b{font-family:Oswald,"Arial Narrow",Arial,san
 
 
 <section class="hero" id="top">
-  <div class="hero-media" aria-hidden="true"><img src="img/silhouette.jpg" alt="" style="object-position:86% 50%"></div>
+  <div class="hero-media" aria-hidden="true"><img src="img/silhouette.jpg" alt="" style="object-position:86% 50%"><video src="vid/hero.mp4" muted loop playsinline preload="metadata"></video></div>
   <div class="wrap">
     <span class="alt"><span lang="ru">Из Еревана · 1 день · зимний сезон</span><span lang="en">From Yerevan · 1 day · winter season</span><span lang="hy">Երևանից · 1 օր · ձմեռային սեզոն</span></span>
     <h1><span lang="ru">Мы и <em>снегоступы</em></span><span lang="en">Us and <em>snowshoes</em></span><span lang="hy">Մենք և <em>ձնաքայլեր</em></span></h1>
@@ -298,5 +298,5 @@ html[lang] .sl span,html[lang] .sl b{font-family:Oswald,"Arial Narrow",Arial,san
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
 })();
 </script>
-</body>
+<script>(function(){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hover=window.matchMedia('(hover:hover)').matches;var h=document.querySelector('.hero'),v=h&&h.querySelector('.hero-media video'),m=h&&h.querySelector('.hero-media');if(!v)return;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});h.classList.add('on')}function stop(){v.pause();h.classList.remove('on')}if(hover){h.addEventListener('mousemove',function(e){var r=m.getBoundingClientRect();if(e.clientX>=r.left){h.classList.contains('on')||play()}else if(h.classList.contains('on'))stop()});h.addEventListener('mouseleave',stop)}else if(!reduce){setTimeout(play,2500)}})();</script></body>
 </html>
