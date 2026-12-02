@@ -1,0 +1,156 @@
+"""Builds gornolyzhka/index.html (one-day Saturday ski trip to Myler) from the dolmatur page shell.
+Run: python3 tools/newtours/gornolyzhka_gen.py"""
+import pathlib, re
+R = pathlib.Path(__file__).resolve().parents[2]
+src = (R / 'dolmatur/index.html').read_text(encoding='utf-8')
+
+def t(ru, en, hy):
+    return f'<span lang="ru">{ru}</span><span lang="en">{en}</span><span lang="hy">{hy}</span>'
+
+head = src[:src.find('<body')]
+desc = 'Горнолыжка в субботу: один день в Myler из Еревана. Трансфер, гид White Irbis весь день и запись к инструктору — 25 000 ֏. Группы от 3 человек, с 2 января.'
+head = re.sub(r'<title>.*?</title>', '<title>Горнолыжка в субботу — White Irbis</title>', head)
+head = re.sub(r'(og:title" content=")[^"]*', r'\1Горнолыжка в субботу — White Irbis', head)
+head = re.sub(r'(og:description" content=")[^"]*', r'\1' + desc, head)
+head = head.replace('https://whiteirbis.am/dolmatur/', 'https://whiteirbis.am/gornolyzhka/')
+head = re.sub(r'(apple-mobile-web-app-title" content=")[^"]*', r'\1Горнолыжка', head)
+head = re.sub(r'(<meta name="description" content=")[^"]*', r'\1' + desc, head)
+extra = '<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style>'
+head = head.replace('</head>', extra + '</head>')
+
+body_start = src[src.find('<body'):src.find('<section class="hero"')]
+tail = src[src.find('<footer>'):]
+script = tail[tail.find('<script>'):]
+
+price = '<span lang="ru">5 700 ₽</span><span lang="en">€60</span><span lang="hy">25 000 ֏</span>'
+WA = src[src.find('<div class="msg">'):src.find('</dl>', src.find('<div class="msg">')) + 5]
+
+body = f'''
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true"><img src="img/hero.jpg" alt="" style="object-position:50% 50%"></div>
+  <div class="wrap">
+    <span class="alt">{t("Из Еревана · 1 день · по субботам с 2 января", "From Yerevan · 1 day · Saturdays from 2 January", "Երևանից · 1 օր · շաբաթ օրերին՝ հունվարի 2-ից")}</span>
+    <h1>{t("Горнолыжка <em>в субботу</em>", "Saturday <em>ski day</em>", "Դահուկներ <em>շաբաթ օրը</em>")}</h1>
+    <p class="sub">{t("Ski, Snow &amp; Sky. Утром забираем из Еревана, весь день на склоне Myler с гидом White Irbis, вечером привозим домой. Новичков запишем к профессиональному инструктору.",
+                    "Ski, Snow &amp; Sky. We pick you up in Yerevan in the morning, spend the day on the Myler slopes with a White Irbis guide and bring you home in the evening. Beginners get booked with a professional instructor.",
+                    "Ski, Snow &amp; Sky։ Առավոտյան վերցնում ենք Երևանից, ամբողջ օրը Myler-ի լանջին՝ White Irbis-ի գիդի հետ, երեկոյան բերում ենք տուն։ Սկսնակներին կգրանցենք պրոֆեսիոնալ հրահանգչի մոտ։")}</p>
+    <div class="row"><a class="cta" href="#price">{t("Хочу на склон", "Book a spot", "Գրանցվել")}</a><span class="price-chip">{price}<small lang="ru">с человека</small><small lang="en">per person</small><small lang="hy">մեկ անձի համար</small></span></div>
+  </div>
+</section>
+
+<section class="facts"><div class="wrap"><dl>
+  <div><dt>{t("Когда", "When", "Երբ")}</dt><dd>{t("По субботам", "Saturdays", "Շաբաթ օրերին")}</dd></div>
+  <div><dt>{t("Сезон", "Season", "Սեզոն")}</dt><dd>{t("2 января — март", "2 Jan — March", "հունվ. 2 — մարտ")}</dd></div>
+  <div><dt>{t("Группа", "Group", "Խումբ")}</dt><dd>{t("от 3 человек", "3+ people", "3 հոգուց")}</dd></div>
+  <div><dt>{t("Уровень", "Level", "Մակարդակ")}</dt><dd>{t("Новички и катающиеся", "Beginners and skiers", "Սկսնակներ և դահուկորդներ")}</dd></div>
+</dl></div></section>
+
+<section class="next" id="video"><div class="wrap">
+  <figure class="reel"><video src="vid/reel.mp4" poster="img/reel_poster.jpg" controls muted playsinline loop preload="metadata"></video></figure>
+  <div>
+    <span class="eyebrow">{t("Что входит", "What's included", "Ինչ է ներառված")}</span>
+    <h2 class="h2">{t("Вам — только кататься", "You just ski", "Դուք միայն սահում եք")}</h2>
+    <ul class="lunch-list">
+      <li>{t("Трансфер Ереван — Myler — Ереван", "Transfer Yerevan — Myler — Yerevan", "Տրանսֆեր Երևան — Myler — Երևան")}</li>
+      <li>{t("Гид White Irbis весь день рядом", "A White Irbis guide with you all day", "White Irbis-ի գիդը ամբողջ օրը ձեր կողքին")}</li>
+      <li>{t("Запись к профессиональному инструктору, если встаёте на лыжи впервые", "Booking with a professional instructor if you're new to skiing", "Գրանցում պրոֆեսիոնալ հրահանգչի մոտ, եթե առաջին անգամ եք դահուկ դնում")}</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="program"><div class="wrap">
+  <span class="eyebrow">{t("Как проходит день", "The day", "Օրը")}</span>
+  <h2 class="h2">{t("Утром Ереван, днём снег, вечером дома", "Yerevan in the morning, snow by day, home by evening", "Առավոտյան Երևան, ցերեկը ձյուն, երեկոյան տանը")}</h2>
+  <div class="days">
+    <article class="day">
+      <div class="media">
+        <figure><img src="img/gondola_group.jpg" alt="Группа White Irbis в кабине подъёмника Myler" loading="lazy"><figcaption class="credit">Фото / Photo: White Irbis</figcaption></figure>
+        <figure><img src="img/beginner.jpg" alt="Новичок на пологом склоне Myler" loading="lazy"><figcaption class="credit">Фото / Photo: White Irbis</figcaption></figure>
+      </div>
+      <div>
+        <div class="num">01</div>
+        <h3>{t("Утро · дорога и склон", "Morning · drive and slopes", "Առավոտ · ճանապարհ և լանջ")}</h3>
+        <ul class="plan">
+          <li><b>{t("Утро", "AM", "Առավ.")}</b><span>{t("Забираем группу в Ереване и едем в Myler", "We pick the group up in Yerevan and drive to Myler", "Վերցնում ենք խմբին Երևանում և գնում Myler")}</span></li>
+          <li><b>{t("На месте", "On site", "Տեղում")}</b><span>{t("Ски-пасс и прокат — гид поможет всё оформить", "Ski pass and rental — the guide helps you sort it out", "Սքի-պաս և վարձույթ՝ գիդը կօգնի ձևակերպել")}</span></li>
+          <li><b>{t("Новички", "Beginners", "Սկսնակներ")}</b><span>{t("Урок с инструктором, к которому мы вас записали", "A lesson with the instructor we booked for you", "Դաս այն հրահանգչի հետ, ում մոտ ձեզ գրանցել ենք")}</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="day">
+      <div class="media">
+        <figure><img src="img/three_top.jpg" alt="Лыжники White Irbis на вершине склона" loading="lazy"><figcaption class="credit">Фото / Photo: White Irbis</figcaption></figure>
+        <figure><img src="img/terrace.jpg" alt="Отдых на террасе кафе у склона" loading="lazy"><figcaption class="credit">Фото / Photo: White Irbis</figcaption></figure>
+      </div>
+      <div>
+        <div class="num">02</div>
+        <h3>{t("День и вечер · катаемся и домой", "Afternoon · ski, then home", "Կեսօր · սահում ենք և տուն")}</h3>
+        <ul class="plan">
+          <li><b>{t("День", "PM", "Ցերեկ")}</b><span>{t("Катаемся: гид рядом на склоне и на подъёмнике", "Skiing, with the guide on the slope and the lift", "Սահում ենք՝ գիդը լանջին և վերելակում է")}</span></li>
+          <li><b>{t("Перерыв", "Break", "Ընդմիջում")}</b><span>{t("Обед в кафе курорта — по желанию, за свой счёт", "Lunch at a resort café — optional, at your own cost", "Ճաշ հանգստավայրի սրճարանում՝ ցանկությամբ, ձեր հաշվին")}</span></li>
+          <li><b>{t("Вечер", "Evening", "Երեկո")}</b><span>{t("Едем обратно и развозим по Еревану", "Drive back and drop-offs in Yerevan", "Վերադառնում ենք և տեղ հասցնում Երևանում")}</span></li>
+        </ul>
+        <p class="credit">{t("Точное время выезда и место сбора сообщим при записи.", "Exact pickup time and meeting point are confirmed when you book.", "Մեկնման ճշգրիտ ժամը և հավաքի վայրը կհայտնենք գրանցվելիս։")}</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="inc" id="included"><div class="wrap">
+  <span class="eyebrow">{t("Что входит", "What's included", "Ինչ է ներառված")}</span>
+  <h2 class="h2">{t("Честная цена дня", "An honest day price", "Օրվա ազնիվ գին")}</h2>
+  <div class="inc-grid">
+    <div><h3>{t("Входит в 25 000 ֏", "Included", "Ներառված է")}</h3><ul>
+      <li>{t("Трансфер Ереван — Myler — Ереван", "Transfer Yerevan — Myler — Yerevan", "Տրանսֆեր Երևան — Myler — Երևան")}</li>
+      <li>{t("Гид White Irbis на весь день", "A White Irbis guide for the whole day", "White Irbis-ի գիդ ամբողջ օրով")}</li>
+      <li>{t("Запись к профессиональному инструктору", "Booking with a professional instructor", "Գրանցում պրոֆեսիոնալ հրահանգչի մոտ")}</li>
+    </ul></div>
+    <div class="no"><h3>{t("Оплачивается на месте", "Paid on site", "Վճարվում է տեղում")}</h3><ul>
+      <li>{t("Ски-пасс", "Ski pass", "Սքի-պաս")}</li>
+      <li>{t("Прокат лыж или сноуборда, если нет своих", "Ski or snowboard rental if you don't have your own", "Դահուկների կամ սնոուբորդի վարձույթ, եթե սեփականը չունեք")}</li>
+      <li>{t("Урок с инструктором", "The instructor lesson", "Դասը հրահանգչի հետ")}</li>
+      <li>{t("Обед", "Lunch", "Ճաշ")}</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <span class="eyebrow">{t("Для кого", "Who it's for", "Ում համար է")}</span>
+  <h2 class="h2">{t("Суббота, которая запомнится", "A Saturday to remember", "Շաբաթ, որը կհիշվի")}</h2>
+  <div class="who">
+    <div><h3>{t("Живёте в Ереване", "Living in Yerevan", "Ապրում եք Երևանում")}</h3><p>{t("Горы рядом, а вы всё не доедете. Мы всё организуем: утром выехали, вечером дома.", "The mountains are close, yet you never go. We organise it all: leave in the morning, home by evening.", "Լեռները մոտ են, բայց չեք հասնում։ Մենք ամեն ինչ կկազմակերպենք. առավոտյան մեկնեցիք, երեկոյան տանն եք։")}</p></div>
+    <div><h3>{t("Ни разу не катались", "Never skied", "Երբեք չեք սահել")}</h3><p>{t("Запишем к инструктору — первые шаги на лыжах под присмотром профи.", "We'll book you an instructor — first steps on skis with a pro.", "Կգրանցենք հրահանգչի մոտ՝ առաջին քայլերը դահուկներով պրոֆեսիոնալի հսկողությամբ։")}</p></div>
+    <div><h3>{t("Уже катаетесь", "Already ski", "Արդեն սահում եք")}</h3><p>{t("Едете сразу на трассы, гид рядом. Без машины, без пробок, без забот.", "Straight to the runs with the guide nearby. No car, no traffic, no hassle.", "Անմիջապես դեպի ուղիներ՝ գիդի հետ։ Առանց մեքենայի, առանց խցանումների, առանց հոգսերի։")}</p></div>
+  </div>
+  <div class="gal">
+    <img src="img/duo.jpg" alt="Двое лыжников White Irbis на склоне Myler" loading="lazy">
+    <img src="img/gondola_group.jpg" alt="Группа в кабине подъёмника" loading="lazy">
+    <img src="img/three_top.jpg" alt="Трое лыжников на склоне" loading="lazy">
+  </div>
+  <p class="credit">Фото / Photo: White Irbis</p>
+</div></section>
+
+<section class="price" id="price"><div class="wrap">
+  <div>
+    <span class="eyebrow" style="color:var(--eye-ink)">{t("Цена", "Price", "Գին")}</span>
+    <div class="big">{price}<small>{t("с человека", "per person", "մեկ անձի համար")}<span class="fx" style="display:block;font-family:var(--body);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.8;margin-top:8px">{t("25 000 ֏ · ≈ €60", "≈ 5,700 ₽ · 25,000 AMD", "≈ 5 700 ₽ · ≈ €60")}</span></small></div>
+    <ul>
+      <li><b>{t("По субботам, со 2 января по март", "Saturdays, 2 January to March", "Շաբաթ օրերին՝ հունվարի 2-ից մինչև մարտ")}</b></li>
+      <li>{t("Трансфер, гид и запись к инструктору включены", "Transfer, guide and instructor booking included", "Տրանսֆերը, գիդը և հրահանգչի մոտ գրանցումը ներառված են")}</li>
+      <li>{t("Ски-пасс, прокат и урок — на месте", "Ski pass, rental and lesson paid on site", "Սքի-պասը, վարձույթը և դասը՝ տեղում")}</li>
+      <li>{t("Группа от 3 человек", "Groups of 3 or more", "Խումբ՝ 3 հոգուց")}</li>
+    </ul>
+  </div>
+  <div class="contact">
+    <h3>{t("Едем кататься?", "Coming skiing?", "Գնո՞ւմ ենք սահելու")}</h3>
+    <p>{t("Напишите — соберём вас в субботнюю группу.", "Message us and we'll add you to a Saturday group.", "Գրեք մեզ՝ կներառենք շաբաթօրյա խմբում։")}</p>
+    {WA}
+  </div>
+</div></section>
+
+<footer><div class="wrap">White Irbis · whiteirbis.am · +374 91 470 331<br>{t("Ещё у нас: ", "Also from us: ", "Նաև մեզ մոտ՝ ")}<a href="../ski/">{t("Горные лыжи с нуля — 7 дней", "Skiing from scratch — 7 days", "Լեռնադահուկ զրոյից — 7 օր")}</a> · <a href="../dolmatur/">{t("Долма-тур", "Dolma tour", "Տոլմա-տուր")}</a><br>{t("Фото в шапке — Myler Mountain Resort. Остальные фото и видео — архив White Irbis.", "Header photo: Myler Mountain Resort. All other photos and video are from the White Irbis archive.", "Վերնագրի լուսանկարը՝ Myler Mountain Resort։ Մնացած լուսանկարներն ու տեսանյութը White Irbis-ի արխիվից են։")}</div></footer>
+
+'''
+out = head + body_start + body + script
+(R / 'gornolyzhka/index.html').write_text(out, encoding='utf-8')
+print('ok', len(out))
