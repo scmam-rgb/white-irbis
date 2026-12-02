@@ -22,7 +22,7 @@ body_start = src[src.find('<body'):src.find('<section class="hero"')]
 tail = src[src.find('<footer>'):]
 script = tail[tail.find('<script>'):]
 
-price = '<span lang="ru">5 700 ₽</span><span lang="en">€60</span><span lang="hy">25 000 ֏</span>'
+price = '<span lang="ru">25 000 ֏</span><span lang="en">25,000 AMD</span><span lang="hy">25 000 ֏</span>'
 WA = src[src.find('<div class="msg">'):src.find('</dl>', src.find('<div class="msg">')) + 5]
 
 body = f'''
@@ -133,7 +133,7 @@ body = f'''
 <section class="price" id="price"><div class="wrap">
   <div>
     <span class="eyebrow" style="color:var(--eye-ink)">{t("Цена", "Price", "Գին")}</span>
-    <div class="big">{price}<small>{t("с человека", "per person", "մեկ անձի համար")}<span class="fx" style="display:block;font-family:var(--body);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.8;margin-top:8px">{t("25 000 ֏ · ≈ €60", "≈ 5,700 ₽ · 25,000 AMD", "≈ 5 700 ₽ · ≈ €60")}</span></small></div>
+    <div class="big">{price}<small>{t("с человека", "per person", "մեկ անձի համար")}<span class="fx" style="display:block;font-family:var(--body);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.8;margin-top:8px">{t("≈ 5 700 ₽ · ≈ €60", "≈ €60 · ≈ 5,700 ₽", "≈ 5 700 ₽ · ≈ €60")}</span></small></div>
     <ul>
       <li><b>{t("По субботам, со 2 января по март", "Saturdays, 2 January to March", "Շաբաթ օրերին՝ հունվարի 2-ից մինչև մարտ")}</b></li>
       <li>{t("Трансфер, гид и запись к инструктору включены", "Transfer, guide and instructor booking included", "Տրանսֆերը, գիդը և հրահանգչի մոտ գրանցումը ներառված են")}</li>
