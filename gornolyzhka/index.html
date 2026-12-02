@@ -308,10 +308,10 @@ html[lang] .sl span,html[lang] .sl b{font-family:Oswald,"Arial Narrow",Arial,san
 <script>
 (function(){
   var html=document.documentElement, btns=[].slice.call(document.querySelectorAll('.lang button'));
-  var msg={ru:'Здравствуйте! Хочу на Долма-тур 15 ноября',en:'Hi! I would like to join the Dolma tour on 15 November',hy:'Բարև Ձեզ։ Ուզում եմ մասնակցել Տոլմա-տուրին նոյեմբերի 15-ին'};
+  var msg={ru:'Здравствуйте! Хочу на «Горнолыжку в субботу»',en:'Hi! I would like to join the Saturday ski day',hy:'Բարև Ձեզ։ Ուզում եմ մասնակցել շաբաթօրյա դահուկային օրվան'};
   function set(l){html.lang=l;btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
     document.getElementById('wa').href='https://wa.me/37491470331?text='+encodeURIComponent(msg[l]);
-    document.title={ru:'Долма-тур — White Irbis',en:'Dolma tour — White Irbis',hy:'Տոլմա-տուր — White Irbis'}[l];
+    document.title={ru:'Горнолыжка в субботу — White Irbis',en:'Saturday ski day — White Irbis',hy:'Դահուկներ շաբաթ օրը — White Irbis'}[l];
     try{localStorage.setItem('wi-lang',l)}catch(e){}}
   var q=(location.search.match(/lang=(ru|en|hy)/)||[])[1], s=null; try{s=localStorage.getItem('wi-lang')}catch(e){}
   set(q||(['ru','en','hy'].indexOf(s)>=0?s:'ru'));

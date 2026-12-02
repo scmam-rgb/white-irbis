@@ -151,6 +151,11 @@ body = f'''
 <footer><div class="wrap">White Irbis · whiteirbis.am · +374 91 470 331<br>{t("Ещё у нас: ", "Also from us: ", "Նաև մեզ մոտ՝ ")}<a href="../ski/">{t("Горные лыжи с нуля — 7 дней", "Skiing from scratch — 7 days", "Լեռնադահուկ զրոյից — 7 օր")}</a> · <a href="../dolmatur/">{t("Долма-тур", "Dolma tour", "Տոլմա-տուր")}</a><br>{t("Фото в шапке — Myler Mountain Resort. Остальные фото и видео — архив White Irbis.", "Header photo: Myler Mountain Resort. All other photos and video are from the White Irbis archive.", "Վերնագրի լուսանկարը՝ Myler Mountain Resort։ Մնացած լուսանկարներն ու տեսանյութը White Irbis-ի արխիվից են։")}</div></footer>
 
 '''
+script = script.replace("{ru:'Здравствуйте! Хочу на Долма-тур 15 ноября',en:'Hi! I would like to join the Dolma tour on 15 November',hy:'Բարև Ձեզ։ Ուզում եմ մասնակցել Տոլմա-տուրին նոյեմբերի 15-ին'}",
+  "{ru:'Здравствуйте! Хочу на «Горнолыжку в субботу»',en:'Hi! I would like to join the Saturday ski day',hy:'Բարև Ձեզ։ Ուզում եմ մասնակցել շաբաթօրյա դահուկային օրվան'}")
+script = script.replace("{ru:'Долма-тур — White Irbis',en:'Dolma tour — White Irbis',hy:'Տոլմա-տուր — White Irbis'}",
+  "{ru:'Горнолыжка в субботу — White Irbis',en:'Saturday ski day — White Irbis',hy:'Դահուկներ շաբաթ օրը — White Irbis'}")
+assert 'Долма' not in script and 'Dolma' not in script
 out = head + body_start + body + script
 (R / 'gornolyzhka/index.html').write_text(out, encoding='utf-8')
 print('ok', len(out))
