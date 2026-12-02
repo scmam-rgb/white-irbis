@@ -1,0 +1,132 @@
+"""Builds snegostupy/index.html (one-day snowshoe walk) from the dolmatur page shell.
+Run: python3 tools/newtours/snegostupy_gen.py"""
+import pathlib, re
+R = pathlib.Path(__file__).resolve().parents[2]
+src = (R / 'dolmatur/index.html').read_text(encoding='utf-8')
+
+def t(ru, en, hy):
+    return f'<span lang="ru">{ru}</span><span lang="en">{en}</span><span lang="hy">{hy}</span>'
+
+head = src[:src.find('<body')]
+desc = 'Мы и снегоступы: один день в зимних горах Армении из Еревана. Снегоступы, палки, трансфер, чай с сухофруктами и проводник — 30 000 ֏. Группы от 4 человек.'
+head = re.sub(r'<title>.*?</title>', '<title>Мы и снегоступы — White Irbis</title>', head)
+head = re.sub(r'(og:title" content=")[^"]*', r'\1Мы и снегоступы — White Irbis', head)
+head = re.sub(r'(og:description" content=")[^"]*', r'\1' + desc, head)
+head = head.replace('https://whiteirbis.am/dolmatur/', 'https://whiteirbis.am/snegostupy/')
+head = re.sub(r'(apple-mobile-web-app-title" content=")[^"]*', r'\1Снегоступы', head)
+head = re.sub(r'(<meta name="description" content=")[^"]*', r'\1' + desc, head)
+extra = '<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style>'
+head = head.replace('</head>', extra + '</head>')
+
+body_start = src[src.find('<body'):src.find('<section class="hero"')]
+tail = src[src.find('<footer>'):]
+script = tail[tail.find('<script>'):]
+
+price = '<span lang="ru">30 000 ֏</span><span lang="en">30,000 AMD</span><span lang="hy">30 000 ֏</span>'
+WA = src[src.find('<div class="msg">'):src.find('</dl>', src.find('<div class="msg">')) + 5]
+
+body = f"""
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true"><img src="img/walk_4.jpg" alt="" style="object-position:50% 50%"></div>
+  <div class="wrap">
+    <span class="alt">{t("Из Еревана · 1 день · зимний сезон", "From Yerevan · 1 day · winter season", "Երևանից · 1 օր · ձմեռային սեզոն")}</span>
+    <h1>{t("Мы и <em>снегоступы</em>", "Us and <em>snowshoes</em>", "Մենք և <em>ձնաքայլեր</em>")}</h1>
+    <p class="sub">{t("Один день в зимних горах Армении. На снегоступах идём по глубокому снегу и не проваливаемся, поднимаемся в горы, а на привале пьём горячий травяной чай с армянскими сухофруктами.",
+                    "A day in Armenia's winter mountains. On snowshoes we walk over deep snow without sinking, climb into the hills and stop for hot herbal tea with Armenian dried fruit.",
+                    "Մեկ օր Հայաստանի ձմեռային լեռներում։ Ձնաքայլերով քայլում ենք խորը ձյան վրայով՝ առանց խրվելու, բարձրանում ենք լեռներ, իսկ դադարին խմում ենք տաք բուսական թեյ հայկական չրերով։")}</p>
+    <div class="row"><a class="cta" href="#price">{t("Хочу в горы", "Book a spot", "Գրանցվել")}</a><span class="price-chip">{price}<small lang="ru">с человека</small><small lang="en">per person</small><small lang="hy">մեկ անձի համար</small></span></div>
+  </div>
+</section>
+
+<section class="facts"><div class="wrap"><dl>
+  <div><dt>{t("Когда", "When", "Երբ")}</dt><dd>{t("Зимой, по запросу", "Winter, on request", "Ձմռանը՝ ըստ հարցման")}</dd></div>
+  <div><dt>{t("Маршрут", "Route", "Երթուղի")}</dt><dd>{t("5–8 км · ↑ 300–500 м", "5–8 km · ↑ 300–500 m", "5–8 կմ · ↑ 300–500 մ")}</dd></div>
+  <div><dt>{t("Группа", "Group", "Խումբ")}</dt><dd>{t("от 4 человек", "4+ people", "4 հոգուց")}</dd></div>
+  <div><dt>{t("Опыт", "Experience", "Փորձ")}</dt><dd>{t("Не нужен", "Not needed", "Պետք չէ")}</dd></div>
+</dl></div></section>
+
+<section class="next" id="video"><div class="wrap">
+  <figure class="reel"><video src="vid/walk.mp4" poster="img/walk_1.jpg" controls muted playsinline loop preload="metadata"></video></figure>
+  <div>
+    <span class="eyebrow">{t("Как это", "What it's like", "Ինչպես է")}</span>
+    <h2 class="h2">{t("Идём по снегу, а не в снегу", "Walking on the snow, not in it", "Քայլում ենք ձյան վրայով, ոչ թե ձյան մեջ")}</h2>
+    <p class="lead">{t("Снегоступы распределяют вес, и там, где без них проваливаешься по колено, вы спокойно идёте вверх. По пути проводник рассказывает о местах, людях и истории Армении, о том, как устроены эти горы.",
+                     "Snowshoes spread your weight, so where you'd sink to the knee you simply walk on. Along the way the guide tells you about the places, people and history of Armenia and how these mountains came to be.",
+                     "Ձնաքայլերը բաշխում են քաշը, և այնտեղ, որտեղ առանց դրանց մինչև ծնկները կխրվեիք, դուք հանգիստ քայլում եք վեր։ Ճանապարհին գիդը պատմում է վայրերի, մարդկանց և Հայաստանի պատմության մասին։")}</p>
+  </div>
+</div></section>
+
+<section id="program"><div class="wrap">
+  <span class="eyebrow">{t("Маршруты", "Routes", "Երթուղիներ")}</span>
+  <h2 class="h2">{t("Куда идём — решает снег", "The snow picks the route", "Երթուղին ընտրում է ձյունը")}</h2>
+  <p class="lead">{t("Маршрут выбираем по погоде и состоянию снега в горах: склоны Арагаца, хребты, вершины Тегенис, Атис и другие. Панорамы зимней Армении будут на любом из них.", "We choose the route by the weather and snow: the Aragats slopes, the ridges, Teghenis, Atis and other peaks. Every option comes with wide views of winter Armenia.", "Երթուղին ընտրում ենք ըստ եղանակի և ձյան վիճակի՝ Արագածի լանջեր, լեռնաշղթաներ, Թեղենիս, Աթիս և այլ գագաթներ։ Ձմեռային Հայաստանի համայնապատկերները կլինեն ցանկացածում։")}</p>
+  <div class="who">
+    <div><h3>{t("Склоны Арагаца", "Aragats slopes", "Արագածի լանջեր")}</h3><p>{t("Высокогорное плато и широкие снежные склоны самой высокой горы Армении.", "High plateau and wide snowy slopes of Armenia's highest mountain.", "Հայաստանի ամենաբարձր լեռան բարձրադիր սարահարթն ու լայն ձյունապատ լանջերը։")}</p></div>
+    <div><h3>{t("Цахкуняцский хребет", "Tsaghkunyats ridge", "Ծաղկունյաց լեռնաշղթա")}</h3><p>{t("Мягкие хребты над Цахкадзором, вершина Тегенис.", "Gentle ridges above Tsaghkadzor and Mount Teghenis.", "Մեղմ լեռնաշղթաներ Ծաղկաձորի վերևում, Թեղենիս գագաթ։")}</p></div>
+    <div><h3>{t("Гегамский хребет", "Geghama ridge", "Գեղամա լեռնաշղթա")}</h3><p>{t("Вулканические вершины и снежные поля к востоку от Еревана.", "Volcanic summits and snowfields east of Yerevan.", "Հրաբխային գագաթներ և ձնադաշտեր Երևանից արևելք։")}</p></div>
+  </div>
+  <div class="gal">
+    <img src="img/winter_snowshoe.jpg" alt="Участник на снегоступах поднимается по снежному склону" loading="lazy">
+    <img src="img/plateau.jpg" alt="Снежное плато в горах Армении" loading="lazy">
+    <img src="img/winter_cross.jpg" alt="Зимой у креста на вершине" loading="lazy">
+  </div>
+  <p class="credit">Фото / Photo: White Irbis</p>
+</div></section>
+
+<section class="inc" id="included"><div class="wrap">
+  <span class="eyebrow">{t("Что входит", "What's included", "Ինչ է ներառված")}</span>
+  <h2 class="h2">{t("Снаряжение наше, одежда ваша", "Our gear, your clothes", "Սարքավորումը մերն է, հագուստը՝ ձերը")}</h2>
+  <div class="inc-grid">
+    <div><h3>{t("Входит в 30 000 ֏", "Included", "Ներառված է")}</h3><ul>
+      <li>{t("Трансфер из Еревана и обратно", "Transfer from Yerevan and back", "Տրանսֆեր Երևանից և հետ")}</li>
+      <li>{t("Снегоступы и треккинговые палки", "Snowshoes and trekking poles", "Ձնաքայլեր և արշավային ձողեր")}</li>
+      <li>{t("Горячий травяной чай, перекус и армянские сухофрукты на привале", "Hot herbal tea, snacks and Armenian dried fruit at the stop", "Տաք բուսական թեյ, թեթև նախուտեստ և հայկական չրեր դադարին")}</li>
+      <li>{t("Проводник White Irbis на всём маршруте", "A White Irbis guide for the whole route", "White Irbis-ի գիդը ամբողջ երթուղում")}</li>
+    </ul></div>
+    <div class="no"><h3>{t("Взять с собой", "Bring", "Վերցրեք ձեզ հետ")}</h3><ul>
+      <li>{t("Тёплую одежду, защищающую от снега и ветра", "Warm clothes that keep out snow and wind", "Տաք հագուստ՝ ձյունից և քամուց պաշտպանող")}</li>
+      <li>{t("Непромокаемые ботинки и гамаши (бахилы) от снега", "Waterproof boots and snow gaiters", "Անջրանցիկ կոշիկներ և ձյան գետրեր")}</li>
+      <li>{t("Шапку, перчатки, солнцезащитные очки, бафф", "Hat, gloves, sunglasses, buff", "Գլխարկ, ձեռնոցներ, արևային ակնոց, բաֆ")}</li>
+      <li>{t("По желанию: запасные носки и тёплый слой. Полный список пришлём при записи", "Optional: spare socks and a warm layer. Full list sent when you book", "Ցանկությամբ՝ պահեստային գուլպաներ և տաք շերտ։ Ամբողջական ցանկը կուղարկենք գրանցվելիս")}</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <span class="eyebrow">{t("Для кого", "Who it's for", "Ում համար է")}</span>
+  <h2 class="h2">{t("Зима, которую видно не из окна", "Winter seen from outside the window", "Ձմեռ, որը տեսնում եք ոչ պատուհանից")}</h2>
+  <div class="who">
+    <div><h3>{t("Новичкам", "Beginners", "Սկսնակներին")}</h3><p>{t("Опыт ходьбы на снегоступах не нужен — научим за пять минут.", "No snowshoe experience needed — we'll show you in five minutes.", "Ձնաքայլերով քայլելու փորձ պետք չէ. կսովորեցնենք հինգ րոպեում։")}</p></div>
+    <div><h3>{t("Путешественникам", "Travellers", "Ճանապարհորդներին")}</h3><p>{t("Тем, кто ходил в походы летом и хочет увидеть те же горы под снегом.", "If you've hiked in summer and want to see the same mountains under snow.", "Նրանց, ովքեր ամռանը արշավների են գնացել և ուզում են նույն լեռները տեսնել ձյան տակ։")}</p></div>
+    <div><h3>{t("Важно", "Note", "Կարևոր է")}</h3><p>{t("Нужна неплохая физическая форма и готовность к небольшой нагрузке.", "You need reasonable fitness and to be ready for some effort.", "Անհրաժեշտ է լավ ֆիզիկական վիճակ և պատրաստ լինել փոքր ծանրաբեռնվածության։")}</p></div>
+  </div>
+</div></section>
+
+<section class="price" id="price"><div class="wrap">
+  <div>
+    <span class="eyebrow" style="color:var(--eye-ink)">{t("Цена", "Price", "Գին")}</span>
+    <div class="big">{price}<small>{t("с человека", "per person", "մեկ անձի համար")}<span class="fx" style="display:block;font-family:var(--body);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.8;margin-top:8px">{t("≈ 6 800 ₽ · ≈ €70", "≈ €70 · ≈ 6,800 ₽", "≈ 6 800 ₽ · ≈ €70")}</span></small></div>
+    <ul>
+      <li><b>{t("Зимний сезон, даты по запросу", "Winter season, dates on request", "Ձմեռային սեզոն, ամսաթվերը՝ ըստ հարցման")}</b></li>
+      <li>{t("Трансфер, снегоступы, палки, чай с перекусом и проводник включены", "Transfer, snowshoes, poles, tea with snacks and guide included", "Տրանսֆերը, ձնաքայլերը, ձողերը, թեյը և գիդը ներառված են")}</li>
+      <li>{t("Группа от 4 человек", "Groups of 4 or more", "Խումբ՝ 4 հոգուց")}</li>
+    </ul>
+  </div>
+  <div class="contact">
+    <h3>{t("Идём в горы?", "Coming along?", "Գնո՞ւմ ենք լեռներ")}</h3>
+    <p>{t("Напишите — подберём день и маршрут под вашу группу.", "Message us and we'll pick a day and route for your group.", "Գրեք մեզ՝ կընտրենք օր և երթուղի ձեր խմբի համար։")}</p>
+    {WA}
+  </div>
+</div></section>
+
+<footer><div class="wrap">White Irbis · whiteirbis.am · +374 91 470 331<br>{t("Ещё у нас: ", "Also from us: ", "Նաև մեզ մոտ՝ ")}<a href="../gornolyzhka/">{t("Горнолыжка в субботу", "Saturday ski day", "Դահուկներ շաբաթ օրը")}</a> · <a href="../aragats-yug/">{t("Арагац, Южная вершина", "Aragats, South peak", "Արագած, Հարավային գագաթ")}</a><br>{t("Фото и видео — архив White Irbis.", "Photos and video from the White Irbis archive.", "Լուսանկարներն ու տեսանյութը White Irbis-ի արխիվից են։")}</div></footer>
+
+"""
+script = script.replace("{ru:'Здравствуйте! Хочу на Долма-тур 15 ноября',en:'Hi! I would like to join the Dolma tour on 15 November',hy:'Բարև Ձեզ։ Ուզում եմ մասնակցել Տոլմա-տուրին նոյեմբերի 15-ին'}",
+  "{ru:'Здравствуйте! Хочу на «Мы и снегоступы»',en:'Hi! I would like to join the snowshoe walk',hy:'Բարև Ձեզ։ Ուզում եմ մասնակցել ձնաքայլերով արշավին'}")
+script = script.replace("{ru:'Долма-тур — White Irbis',en:'Dolma tour — White Irbis',hy:'Տոլմա-տուր — White Irbis'}",
+  "{ru:'Мы и снегоступы — White Irbis',en:'Us and snowshoes — White Irbis',hy:'Մենք և ձնաքայլեր — White Irbis'}")
+assert 'Долма' not in script and 'Dolma' not in script
+out = head + body_start + body + script
+(R / 'snegostupy/index.html').write_text(out, encoding='utf-8')
+print('ok', len(out))
