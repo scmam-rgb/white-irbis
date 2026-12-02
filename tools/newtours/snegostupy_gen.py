@@ -8,7 +8,7 @@ def t(ru, en, hy):
     return f'<span lang="ru">{ru}</span><span lang="en">{en}</span><span lang="hy">{hy}</span>'
 
 head = src[:src.find('<body')]
-desc = 'Мы и снегоступы: один день в зимних горах Армении из Еревана. Снегоступы, палки, трансфер, чай с сухофруктами и проводник — 30 000 ֏. Группы от 4 человек.'
+desc = 'Мы и снегоступы: один день в зимних горах Армении из Еревана. Снегоступы, палки, трансфер, чай с сухофруктами и проводник — 30 000 ֏. Группы от 2 человек.'
 head = re.sub(r'<title>.*?</title>', '<title>Мы и снегоступы — White Irbis</title>', head)
 head = re.sub(r'(og:title" content=")[^"]*', r'\1Мы и снегоступы — White Irbis', head)
 head = re.sub(r'(og:description" content=")[^"]*', r'\1' + desc, head)
@@ -41,7 +41,7 @@ body = f"""
 <section class="facts"><div class="wrap"><dl>
   <div><dt>{t("Когда", "When", "Երբ")}</dt><dd>{t("Зимой, по запросу", "Winter, on request", "Ձմռանը՝ ըստ հարցման")}</dd></div>
   <div><dt>{t("Маршрут", "Route", "Երթուղի")}</dt><dd>{t("5–8 км · ↑ 300–500 м", "5–8 km · ↑ 300–500 m", "5–8 կմ · ↑ 300–500 մ")}</dd></div>
-  <div><dt>{t("Группа", "Group", "Խումբ")}</dt><dd>{t("от 4 человек", "4+ people", "4 հոգուց")}</dd></div>
+  <div><dt>{t("Группа", "Group", "Խումբ")}</dt><dd>{t("от 2 человек", "2+ people", "2 հոգուց")}</dd></div>
   <div><dt>{t("Опыт", "Experience", "Փորձ")}</dt><dd>{t("Не нужен", "Not needed", "Պետք չէ")}</dd></div>
 </dl></div></section>
 
@@ -126,7 +126,7 @@ body = f"""
     <ul>
       <li><b>{t("Зимний сезон, даты по запросу", "Winter season, dates on request", "Ձմեռային սեզոն, ամսաթվերը՝ ըստ հարցման")}</b></li>
       <li>{t("Трансфер, снегоступы, палки, чай с перекусом и проводник включены", "Transfer, snowshoes, poles, tea with snacks and guide included", "Տրանսֆերը, ձնաքայլերը, ձողերը, թեյը և գիդը ներառված են")}</li>
-      <li>{t("Группа от 4 человек", "Groups of 4 or more", "Խումբ՝ 4 հոգուց")}</li>
+      <li>{t("Группа от 2 человек", "Groups of 2 or more", "Խումբ՝ 2 հոգուց")}</li>
     </ul>
   </div>
   <div class="contact">
