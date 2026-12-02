@@ -15,7 +15,7 @@ head = re.sub(r'(og:description" content=")[^"]*', r'\1' + desc, head)
 head = head.replace('https://whiteirbis.am/dolmatur/', 'https://whiteirbis.am/snegostupy/')
 head = re.sub(r'(apple-mobile-web-app-title" content=")[^"]*', r'\1Снегоступы', head)
 head = re.sub(r'(<meta name="description" content=")[^"]*', r'\1' + desc, head)
-extra = '<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.hero.on .hero-media video{opacity:1}.svids{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.svids figure{margin:0}.svids video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#121212}.svids figcaption{font-size:15px;margin-top:8px;opacity:.85}@media(max-width:700px){.svids{grid-template-columns:1fr}}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style>'
+extra = '<style id="gl">.plan li{grid-template-columns:104px 1fr}@media(min-width:901px){html .hero h1{font-size:min(7.4vw,96px)!important}}.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.hero.on .hero-media video{opacity:1}.svids{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.svids figure{margin:0}.hv{position:relative;display:block;overflow:hidden;border-radius:14px;cursor:pointer}.hv img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;pointer-events:none}.hv.on video{opacity:1}.hv i{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(18,18,18,.62);transition:opacity .3s}.hv i::after{content:"";position:absolute;left:13px;top:10px;border-left:11px solid #FAEB0F;border-top:7px solid transparent;border-bottom:7px solid transparent}.hv.on i{opacity:0}.svids figcaption{font-size:15px;margin-top:8px;opacity:.85}@media(max-width:700px){.svids{grid-template-columns:1fr}}.reel{margin:0;display:flex;justify-content:center}.reel video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#121212;display:block;box-shadow:0 10px 40px rgba(0,0,0,.25)}</style>'
 head = head.replace('</head>', extra + '</head>')
 
 body_start = src[src.find('<body'):src.find('<section class="hero"')]
@@ -27,7 +27,7 @@ WA = src[src.find('<div class="msg">'):src.find('</dl>', src.find('<div class="m
 
 body = f"""
 <section class="hero" id="top">
-  <div class="hero-media" aria-hidden="true"><img src="img/silhouette.jpg" alt="" style="object-position:86% 50%"><video src="vid/hero.mp4" muted loop playsinline preload="metadata"></video></div>
+  <div class="hero-media" aria-hidden="true"><img src="img/duo_snowshoes.jpg" alt="" style="object-position:62% 50%"><video src="vid/redjacket.mp4" muted loop playsinline preload="metadata"></video></div>
   <div class="wrap">
     <span class="alt">{t("Из Еревана · 1 день · зимний сезон", "From Yerevan · 1 day · winter season", "Երևանից · 1 օր · ձմեռային սեզոն")}</span>
     <h1>{t("Мы и <em>снегоступы</em>", "Us and <em>snowshoes</em>", "Մենք և <em>ձնաքայլեր</em>")}</h1>
@@ -46,7 +46,7 @@ body = f"""
 </dl></div></section>
 
 <section class="next" id="video"><div class="wrap">
-  <figure class="reel"><video src="vid/redjacket.mp4" poster="img/redjacket_p.jpg" controls muted playsinline loop preload="metadata"></video></figure>
+  <figure class="reel"><video src="vid/walk2.mp4" poster="img/walk2_p.jpg" controls muted playsinline loop preload="metadata"></video></figure>
   <div>
     <span class="eyebrow">{t("Как это", "What it's like", "Ինչպես է")}</span>
     <h2 class="h2">{t("Идём по снегу, а не в снегу", "Walking on the snow, not in it", "Քայլում ենք ձյան վրայով, ոչ թե ձյան մեջ")}</h2>
@@ -59,7 +59,7 @@ body = f"""
 <section id="how"><div class="wrap">
   <span class="eyebrow">{t("Как это происходит", "How it goes", "Ինչպես է անցնում")}</span>
   <h2 class="h2">{t("Без постановки — как есть", "No staging — just as it is", "Առանց բեմադրության՝ ինչպես կա")}</h2>
-  <div class="svids"><figure><video src="vid/deep.mp4" poster="img/deep_p.jpg" muted loop playsinline preload="none"></video><figcaption>{t("Свежий снег по колено — идём своей тропой", "Knee-deep fresh snow — breaking our own trail", "Թարմ ձյուն մինչև ծնկներ՝ բացում ենք մեր արահետը")}</figcaption></figure><figure><video src="vid/walk2.mp4" poster="img/walk2_p.jpg" muted loop playsinline preload="none"></video><figcaption>{t("Группой вверх по склону", "Up the slope as a group", "Խմբով լանջն ի վեր")}</figcaption></figure><figure><video src="vid/top.mp4" poster="img/top_p.jpg" muted loop playsinline preload="none"></video><figcaption>{t("Наверху: ветер, солнце и вид", "At the top: wind, sun and views", "Վերևում՝ քամի, արև և տեսարան")}</figcaption></figure></div>
+  <div class="svids"><figure><span class="hv"><img src="img/deep_snow.jpg" alt="" loading="lazy"><video src="vid/deep.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><i aria-hidden="true"></i></span><figcaption>{t("Свежий снег по колено — идём своей тропой", "Knee-deep fresh snow — breaking our own trail", "Թարմ ձյուն մինչև ծնկներ՝ բացում ենք մեր արահետը")}</figcaption></figure><figure><span class="hv"><img src="img/putting_on.jpg" alt="" loading="lazy"><video src="vid/redjacket.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><i aria-hidden="true"></i></span><figcaption>{t("Надеваем снегоступы — и вперёд", "Snowshoes on — and off we go", "Հագնում ենք ձնաքայլերը և առաջ")}</figcaption></figure><figure><span class="hv"><img src="img/sun_duo.jpg" alt="" loading="lazy"><video src="vid/top.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><i aria-hidden="true"></i></span><figcaption>{t("Наверху: ветер, солнце и вид", "At the top: wind, sun and views", "Վերևում՝ քամի, արև և տեսարան")}</figcaption></figure></div>
 </div></section>
 
 <section id="program"><div class="wrap">
@@ -144,7 +144,7 @@ script = script.replace("{ru:'Здравствуйте! Хочу на Долма
 script = script.replace("{ru:'Долма-тур — White Irbis',en:'Dolma tour — White Irbis',hy:'Տոլմա-տուր — White Irbis'}",
   "{ru:'Мы и снегоступы — White Irbis',en:'Us and snowshoes — White Irbis',hy:'Մենք և ձնաքայլեր — White Irbis'}")
 assert 'Долма' not in script and 'Dolma' not in script
-SV_JS = "<script>(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;[].forEach.call(document.querySelectorAll('.svids video'),function(v){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.5}).observe(v)})})();</script>"
+SV_JS = "<script>(function(){var hover=window.matchMedia('(hover:hover)').matches,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function play(el,v){var p=v.play();if(p&&p.catch)p.catch(function(){});el.classList.add('on')}function stop(el,v){v.pause();el.classList.remove('on')}[].forEach.call(document.querySelectorAll('.hv'),function(el){var v=el.querySelector('video');el.addEventListener('mouseenter',function(){play(el,v)});el.addEventListener('mouseleave',function(){stop(el,v)});el.addEventListener('click',function(){el.classList.contains('on')?stop(el,v):play(el,v)});if(!hover&&!reduce&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){e.intersectionRatio>.6?play(el,v):stop(el,v)})},{threshold:[0,.6]}).observe(el)}})})();</script>"
 HERO_JS = "<script>(function(){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hover=window.matchMedia('(hover:hover)').matches;var h=document.querySelector('.hero'),v=h&&h.querySelector('.hero-media video'),m=h&&h.querySelector('.hero-media');if(!v)return;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});h.classList.add('on')}function stop(){v.pause();h.classList.remove('on')}if(hover){h.addEventListener('mousemove',function(e){var r=m.getBoundingClientRect();if(e.clientX>=r.left){h.classList.contains('on')||play()}else if(h.classList.contains('on'))stop()});h.addEventListener('mouseleave',stop)}else if(!reduce){setTimeout(play,2500)}})();</script>"
 out = head + body_start + body + script.replace('</body>', HERO_JS + SV_JS + '</body>')
 (R / 'snegostupy/index.html').write_text(out, encoding='utf-8')
