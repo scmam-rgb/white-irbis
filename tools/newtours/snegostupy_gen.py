@@ -27,7 +27,7 @@ WA = src[src.find('<div class="msg">'):src.find('</dl>', src.find('<div class="m
 
 body = f"""
 <section class="hero" id="top">
-  <div class="hero-media" aria-hidden="true"><img src="img/walk_4.jpg" alt="" style="object-position:50% 50%"></div>
+  <div class="hero-media" aria-hidden="true"><img src="img/silhouette.jpg" alt="" style="object-position:86% 50%"></div>
   <div class="wrap">
     <span class="alt">{t("Из Еревана · 1 день · зимний сезон", "From Yerevan · 1 day · winter season", "Երևանից · 1 օր · ձմեռային սեզոն")}</span>
     <h1>{t("Мы и <em>снегоступы</em>", "Us and <em>snowshoes</em>", "Մենք և <em>ձնաքայլեր</em>")}</h1>
@@ -46,7 +46,7 @@ body = f"""
 </dl></div></section>
 
 <section class="next" id="video"><div class="wrap">
-  <figure class="reel"><video src="vid/walk.mp4" poster="img/walk_1.jpg" controls muted playsinline loop preload="metadata"></video></figure>
+  <figure class="reel"><video src="vid/walk2.mp4" poster="img/walk2_poster.jpg" controls muted playsinline loop preload="metadata"></video></figure>
   <div>
     <span class="eyebrow">{t("Как это", "What it's like", "Ինչպես է")}</span>
     <h2 class="h2">{t("Идём по снегу, а не в снегу", "Walking on the snow, not in it", "Քայլում ենք ձյան վրայով, ոչ թե ձյան մեջ")}</h2>
@@ -57,6 +57,11 @@ body = f"""
 </div></section>
 
 <section id="program"><div class="wrap">
+  <div class="gal" style="margin:0 0 48px">
+    <img src="img/deep_snow.jpg" alt="Без снегоступов — по колено в снегу" loading="lazy" style="object-position:50% 70%">
+    <img src="img/putting_on.jpg" alt="Проводник помогает надеть снегоступы" loading="lazy">
+    <img src="img/group_selfie.jpg" alt="Группа White Irbis на зимнем маршруте" loading="lazy">
+  </div>
   <span class="eyebrow">{t("Маршруты", "Routes", "Երթուղիներ")}</span>
   <h2 class="h2">{t("Куда идём — решает снег", "The snow picks the route", "Երթուղին ընտրում է ձյունը")}</h2>
   <p class="lead">{t("Маршрут выбираем по погоде и состоянию снега в горах: склоны Арагаца, хребты, вершины Тегенис, Атис и другие. Панорамы зимней Армении будут на любом из них.", "We choose the route by the weather and snow: the Aragats slopes, the ridges, Teghenis, Atis and other peaks. Every option comes with wide views of winter Armenia.", "Երթուղին ընտրում ենք ըստ եղանակի և ձյան վիճակի՝ Արագածի լանջեր, լեռնաշղթաներ, Թեղենիս, Աթիս և այլ գագաթներ։ Ձմեռային Հայաստանի համայնապատկերները կլինեն ցանկացածում։")}</p>
@@ -66,9 +71,9 @@ body = f"""
     <div><h3>{t("Гегамский хребет", "Geghama ridge", "Գեղամա լեռնաշղթա")}</h3><p>{t("Вулканические вершины и снежные поля к востоку от Еревана.", "Volcanic summits and snowfields east of Yerevan.", "Հրաբխային գագաթներ և ձնադաշտեր Երևանից արևելք։")}</p></div>
   </div>
   <div class="gal">
-    <img src="img/winter_snowshoe.jpg" alt="Участник на снегоступах поднимается по снежному склону" loading="lazy">
-    <img src="img/plateau.jpg" alt="Снежное плато в горах Армении" loading="lazy">
-    <img src="img/winter_cross.jpg" alt="Зимой у креста на вершине" loading="lazy">
+    <img src="img/clouds.jpg" alt="Снежные холмы над морем облаков, вдали Арарат" loading="lazy">
+    <img src="img/sun_duo.jpg" alt="Двое на зимней вершине, вдали Арарат" loading="lazy">
+    <img src="img/plateau_trio.jpg" alt="Группа на снежном плато Арагаца" loading="lazy">
   </div>
   <p class="credit">Фото / Photo: White Irbis</p>
 </div></section>
@@ -100,6 +105,12 @@ body = f"""
     <div><h3>{t("Путешественникам", "Travellers", "Ճանապարհորդներին")}</h3><p>{t("Тем, кто ходил в походы летом и хочет увидеть те же горы под снегом.", "If you've hiked in summer and want to see the same mountains under snow.", "Նրանց, ովքեր ամռանը արշավների են գնացել և ուզում են նույն լեռները տեսնել ձյան տակ։")}</p></div>
     <div><h3>{t("Важно", "Note", "Կարևոր է")}</h3><p>{t("Нужна неплохая физическая форма и готовность к небольшой нагрузке.", "You need reasonable fitness and to be ready for some effort.", "Անհրաժեշտ է լավ ֆիզիկական վիճակ և պատրաստ լինել փոքր ծանրաբեռնվածության։")}</p></div>
   </div>
+  <div class="gal">
+    <img src="img/group_santa.jpg" alt="Новогодняя группа White Irbis в снегу" loading="lazy" style="object-position:50% 60%">
+    <img src="img/tea_stop.jpg" alt="Привал с чаем на снегу" loading="lazy">
+    <img src="img/duo_snowshoes.jpg" alt="Двое на снегоступах у вершины" loading="lazy">
+  </div>
+  <p class="credit">Фото / Photo: White Irbis</p>
 </div></section>
 
 <section class="price" id="price"><div class="wrap">
