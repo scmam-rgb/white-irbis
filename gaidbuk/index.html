@@ -819,7 +819,7 @@ function det(o){var r=o.r,n=NOTES[o.k+'|'+r[0]],ph=RPHOTO[o.k+'|'+r[0]],h='<div 
  if(o.g)h+='<div class="geo">'+geoHTML(o.g[0],o.g[1],'сектор')+'</div>';
  h+='<a class="lnk" href="https://www.thecrag.com/en/climbing/armenia/search?S='+encodeURIComponent(r[0])+'" target="_blank" rel="noopener">Искать маршрут на theCrag ↗</a>';
  h+='<a class="ac send" target="_blank" rel="noopener" href="'+wa('Гайд «Скалы Армении», маршрут '+r[0]+' ('+r[1]+', '+((AREA[o.k]?AREA[o.k]+', ':'')+o.sec)+'): хочу прислать фото / отчёт о пролазе. ')+'">📷 Прислать фото или отчёт о пролазе</a>';
- h+='<a class="fix" href="'+wa('Гайд «Скалы Армении», маршрут '+r[0]+' ('+r[1]+', '+((AREA[o.k]?AREA[o.k]+', ':'')+o.sec)+'): хочу сообщить о неточности / я автор маршрута. ')+'" target="_blank" rel="noopener">Сообщить о неточности или об авторе</a>';
+ h+='<a class="fix" href="#" data-msg="'+esc('Гайд «Скалы Армении», маршрут '+r[0]+' ('+r[1]+', '+((AREA[o.k]?AREA[o.k]+', ':'')+o.sec)+'): хочу сообщить о неточности / я автор маршрута. ')+'">Сообщить о неточности или об авторе</a>';
  return h+'</div>'}
 function geoHTML(la,lo,label){var c=la.toFixed(5)+', '+lo.toFixed(5);
  return '<span class="co"><span class="pin">◉</span> '+(label?esc(label)+' · ':'')+c+'</span>'+
@@ -909,6 +909,20 @@ function wa(t){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t)}
 document.getElementById('waC').href=wa('Здравствуйте! Хочу полазать в Армении с гидом White Irbis.');
 (function(){var t='Здравствуйте! Я автор маршрута из гайда «Скалы Армении»: ';document.getElementById('waAuth2').href='https://wa.me/37491384038?text='+encodeURIComponent(t);document.getElementById('mailAuth').href='mailto:alextsiselsky@yandex.ru?subject='+encodeURIComponent('Гайд «Скалы Армении»: я автор маршрута')+'&body='+encodeURIComponent(t)})();
 (function(){var t='Гайд «Скалы Армении»: нашёл ошибку / новый маршрут: ';document.getElementById('waFoot2').href='https://wa.me/37491384038?text='+encodeURIComponent(t);document.getElementById('mailFoot').href='mailto:alextsiselsky@yandex.ru?subject='+encodeURIComponent('Гайд «Скалы Армении»: ошибка / новый маршрут')})();
+(function(){var css=document.createElement('style');css.textContent='.cb-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}.cb{background:#2f2b29;color:#f4ede6;width:min(560px,100%);border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.4);font:16px/1.45 var(--f-body)}.cb h3{margin:0 0 6px;font-size:19px}.cb p{margin:0 0 16px;color:#bfb3a8;font-size:14px}.cb .bt{display:grid;gap:10px}.cb a,.cb button{display:block;text-align:center;font:700 16px var(--f-body);border:0;border-radius:999px;padding:13px;cursor:pointer;text-decoration:none;color:#fff}.cb .t{background:#1b7fbf}.cb .w{background:#1f8f4e}.cb .m{background:#5b5a55}.cb .x{width:100%;background:transparent;color:#bfb3a8;margin-top:6px}';document.head.appendChild(css);
+var TX={h:['Как удобнее написать Алексу?','How would you like to message Alex?','Ինչպե՞ս գրել Ալեքսին'],p:['Текст про маршрут подставится сам. В Telegram он скопируется — просто вставьте.','The route details are filled in automatically. For Telegram they are copied — just paste.','Երթուղու տվյալները կլրացվեն ինքնաբերաբար։ Telegram-ի համար տեքստը կպատճենվի, պարզապես տեղադրեք։'],x:['Отмена','Cancel','Չեղարկել']};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.fix[data-msg]');if(!a)return;e.preventDefault();e.stopPropagation();
+ var i={ru:0,en:1,hy:2}[(typeof L!=='undefined'&&L)||document.documentElement.lang]||0,m=a.dataset.msg,sub='Гайд «Скалы Армении»: неточность / автор маршрута';
+ var bg=document.createElement('div');bg.className='cb-bg';bg.setAttribute('data-noi18n','');
+ bg.innerHTML='<div class="cb" role="dialog" aria-modal="true"><h3></h3><p></p><div class="bt"><a class="t" target="_blank" rel="noopener">Telegram</a><a class="w" target="_blank" rel="noopener">WhatsApp</a><a class="m">Email</a></div><button type="button" class="x"></button></div>';
+ bg.querySelector('h3').textContent=TX.h[i];bg.querySelector('p').textContent=TX.p[i];bg.querySelector('.x').textContent=TX.x[i];
+ bg.querySelector('.t').href='https://t.me/alex_tsiselsky?text='+encodeURIComponent(m);
+ bg.querySelector('.w').href='https://wa.me/37491384038?text='+encodeURIComponent(m);
+ bg.querySelector('.m').href='mailto:alextsiselsky@yandex.ru?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(m);
+ function close(){bg.remove()}
+ bg.querySelector('.t').addEventListener('click',function(){try{navigator.clipboard.writeText(m)}catch(_){}});
+ bg.addEventListener('click',function(ev){if(ev.target===bg||ev.target.classList.contains('x')||ev.target.tagName==='A')setTimeout(close,50)});
+ document.body.appendChild(bg)},true)})();
 var ANAME={noravank:'в ущелье Нораванк',hell:'в Адском ущелье',yerevan:'на скалах Еревана',ohanavan:'в Оганаване'};
 document.getElementById('share').addEventListener('click',function(){var b=this,d={title:'Скалы Армении — гайдбук White Irbis',text:'Маршруты, координаты и авторы маршрутов по всей Армении',url:GUIDE_URL};
  function cp(){try{navigator.clipboard.writeText(GUIDE_URL).then(function(){b.textContent='Ссылка скопирована';setTimeout(function(){b.textContent='Поделиться гайдом'},1800)},function(){window.open('https://t.me/share/url?url='+encodeURIComponent(GUIDE_URL)+'&text='+encodeURIComponent(d.text),'_blank')})}catch(e){window.open('https://t.me/share/url?url='+encodeURIComponent(GUIDE_URL),'_blank')}}
