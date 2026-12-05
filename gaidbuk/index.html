@@ -928,10 +928,31 @@ sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||naviga
 if(!sa)ib.hidden=false;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
 window.addEventListener('appinstalled',function(){ib.hidden=true;ih.hidden=true});
-var HINT={ios:['📲 В Safari нажмите «Поделиться» (квадрат со стрелкой) → «На экран „Домой“». Гайд будет работать и без интернета.','📲 In Safari tap Share (the square with an arrow) → “Add to Home Screen”. The guide will work offline too.','📲 Safari-ում սեղմեք «Կիսվել» → «Ավելացնել հիմնական էկրանին»։ Ուղեցույցը կաշխատի նաև առանց ինտերնետի։'],
-and:['📲 Откройте меню браузера ⋮ → «Установить приложение» или «Добавить на главный экран».','📲 Open the browser menu ⋮ → “Install app” or “Add to Home screen”.','📲 Բացեք դիտարկիչի ընտրացանկը ⋮ → «Տեղադրել հավելվածը» կամ «Ավելացնել հիմնական էկրանին»։'],
-pc:['📲 Откройте эту страницу на телефоне и нажмите «Установить на телефон». В Chrome на компьютере можно установить через значок в адресной строке.','📲 Open this page on your phone and tap “Install on your phone”. In Chrome on a computer, use the install icon in the address bar.','📲 Բացեք այս էջը հեռախոսում և սեղմեք «Տեղադրել հեռախոսում»։ Համակարգչի Chrome-ում՝ հասցեի տողի պատկերակով։']};
-function hint(){var k=ios?'ios':and?'and':'pc',i={ru:0,en:1,hy:2}[(typeof L!=='undefined'&&L)||document.documentElement.lang]||0;ih.textContent=HINT[k][i];ih.hidden=false}
+var SH='<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-4px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+var PL='<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-4px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+var T={ios:[['Установить гайд на iPhone','Install the guide on iPhone','Տեղադրել ուղեցույցը iPhone-ում'],
+ [['1. Внизу экрана Safari нажмите «Поделиться» '+SH,'2. Прокрутите меню вниз и выберите «На экран „Домой“» '+PL,'3. Нажмите «Добавить» справа вверху. Значок с глазом ирбиса появится на экране, гайд будет работать и без интернета.'],
+  ['1. In Safari, tap Share at the bottom of the screen '+SH,'2. Scroll down and choose “Add to Home Screen” '+PL,'3. Tap “Add” at the top right. The White Irbis icon appears on your Home Screen and the guide works offline.'],
+  ['1. Safari-ի ներքևում սեղմեք «Կիսվել» '+SH,'2. Ոլորեք ներքև և ընտրեք «Ավելացնել հիմնական էկրանին» '+PL,'3. Սեղմեք «Ավելացնել» վերևի աջ անկյունում։ Ուղեցույցը կաշխատի նաև առանց ինտերնետի։']],
+ ['Если «Поделиться» не видно — нажмите «•••» рядом с адресной строкой.','If you can’t see Share, tap “•••” next to the address bar.','Եթե «Կիսվել»-ը չի երևում, սեղմեք «•••» հասցեի տողի կողքին։']],
+and:[['Установить гайд на телефон','Install the guide','Տեղադրել ուղեցույցը'],
+ [['1. Откройте меню браузера ⋮ справа вверху','2. Выберите «Установить приложение» или «Добавить на главный экран»','3. Подтвердите. Значок «Скалы Армении» появится среди приложений.'],
+  ['1. Open the browser menu ⋮ at the top right','2. Choose “Install app” or “Add to Home screen”','3. Confirm. The “Rocks of Armenia” icon appears with your apps.'],
+  ['1. Բացեք դիտարկիչի ընտրացանկը ⋮','2. Ընտրեք «Տեղադրել հավելվածը» կամ «Ավելացնել հիմնական էկրանին»','3. Հաստատեք։']],
+ ['','','']],
+pc:[['Гайд на телефоне','The guide on your phone','Ուղեցույցը հեռախոսում'],
+ [['Откройте whiteirbis.am/gaidbuk на телефоне и нажмите «Установить на телефон».','В Chrome на компьютере можно установить через значок в адресной строке.'],
+  ['Open whiteirbis.am/gaidbuk on your phone and tap “Install on your phone”.','In Chrome on a computer, use the install icon in the address bar.'],
+  ['Բացեք whiteirbis.am/gaidbuk-ը հեռախոսում և սեղմեք «Տեղադրել հեռախոսում»։','Համակարգչի Chrome-ում՝ հասցեի տողի պատկերակով։']],
+ ['','','']]};
+var css=document.createElement('style');css.textContent='.ih-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}.ih{background:#2f2b29;color:#f4ede6;width:min(560px,100%);border-radius:20px 20px 0 0;padding:24px max(20px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.4);font:16px/1.5 var(--f-body)}.ih h3{margin:0 0 14px;font-size:21px;color:#FAEB0F}.ih ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:12px}.ih li{background:#3a3532;border-radius:12px;padding:12px 14px}.ih small{display:block;color:#bfb3a8;margin-bottom:14px}.ih button{width:100%;font:700 16px var(--f-body);background:#FAEB0F;color:#24201d;border:0;border-radius:999px;padding:12px;cursor:pointer}.ih-arrow{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:40px;color:#FAEB0F;z-index:51;animation:ihb 1s infinite}@keyframes ihb{50%{transform:translate(-50%,8px)}}@media (prefers-reduced-motion:reduce){.ih-arrow{animation:none}}';document.head.appendChild(css);
+function hint(){var k=ios?'ios':and?'and':'pc',i={ru:0,en:1,hy:2}[(typeof L!=='undefined'&&L)||document.documentElement.lang]||0,t=T[k];
+var bg=document.createElement('div');bg.className='ih-bg';bg.setAttribute('data-noi18n','');
+bg.innerHTML='<div class="ih" role="dialog" aria-modal="true"><h3></h3><ol>'+t[1][i].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+(t[2][i]?'<small></small>':'')+'<button type="button"></button></div>';
+bg.querySelector('h3').textContent=t[0][i];if(t[2][i])bg.querySelector('small').textContent=t[2][i];bg.querySelector('button').textContent=['Понятно','Got it','Պարզ է'][i];
+var ar=null;
+function close(){bg.remove();if(ar)ar.remove()}bg.addEventListener('click',function(e){if(e.target===bg||e.target.tagName==='BUTTON')close()});
+document.body.appendChild(bg);if(ar)document.body.appendChild(ar)}
 ib.addEventListener('click',function(){if(dp){dp.prompt();dp.userChoice.then(function(r){if(r.outcome==='accepted')ib.hidden=true});dp=null}else hint()});
 if(/(github\.io|whiteirbis\.am)$/.test(location.hostname)){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})}})();
 </script>
