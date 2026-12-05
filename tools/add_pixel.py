@@ -23,7 +23,7 @@ LANG_CSS = ('<style id="lang-hl">.lang{border:2px solid #FAEB0F!important;backgr
             '.lang button[aria-pressed="true"]{background:#FAEB0F!important;color:#121212!important}</style>')
 for p in pages:
     s = p.read_text(encoding='utf-8')
-    if not re.search(r'class="?lang', s) or 'id="lang-hl"' in s:
+    if not re.search(r'class="?lang', s) or 'id="lang-hl"' in s or 'id="lang-gb"' in s:
         continue
     if '</head>' in s:
         s2 = s.replace('</head>', LANG_CSS + '</head>', 1)
