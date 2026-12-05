@@ -435,7 +435,7 @@ body.act .area>header .intro,body.act .area>header .facts,body.act details.info,
     <div class="row"><span class="yr">2019</span><b>Project Armenia, Val Ismali</b><p>Команда, пробурившая первые маршруты на скалах Дилижанского нацпарка (Сарцапат), и PDF-гайд по ним.</p><span class="src">Mountain Project; projectarmenia.co.uk</span></div>
     <div class="row"><span class="yr">2022–2026</span><b>Сообщество «Некоммерческое скалолазание Армения»</b><p>Новые сектора в Оганаване, Карби, Апаране, Веди, Арзни, Ереване и других местах. Имена провешивателей по этим районам мы собираем: если маршрут ваш — напишите, добавим.</p><span class="src">Telegram-чат сообщества</span></div>
   </div>
-  <div class="areacta"><span>Вы пробурили или первым пролезли маршрут из гайда? Напишите — добавим ваше имя.</span><a class="wa tg" id="waAuth" href="https://t.me/alex_tsiselsky" target="_blank" rel="noopener">Я автор маршрута</a></div>
+  <div class="areacta"><span>Вы пробурили или первым пролезли маршрут из гайда? Напишите — добавим ваше имя.</span><a class="wa tg" id="waAuth" href="https://t.me/alex_tsiselsky" target="_blank" rel="noopener" data-noi18n>Telegram</a><a class="wa" id="waAuth2" target="_blank" rel="noopener" data-noi18n>WhatsApp</a><a class="wa" id="mailAuth" style="background:#5b5a55" data-noi18n>Email</a></div>
   <p class="note"><b>Как мы используем чужие данные.</b> Категории, названия и описания маршрутов — факты из открытых баз, у каждого района указан источник. Схемы маршрутов Up The Rocks («© Up The Rocks») мы не копируем: для печатного издания с топо нужно разрешение авторов.</p>
 </section>
 
@@ -907,7 +907,7 @@ document.addEventListener('keydown',function(e){var li=e.target.closest&&e.targe
 var PHONE='37491470331',GUIDE_URL=/(github\.io|whiteirbis\.am)$/.test(location.hostname)?'https://whiteirbis.am/gaidbuk/':'https://claude.ai/artifact/YKtR5fTMZfPbN868U8tmoj';
 function wa(t){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t)}
 document.getElementById('waC').href=wa('Здравствуйте! Хочу полазать в Армении с гидом White Irbis.');
-void('Здравствуйте! Я автор маршрута из гайда «Скалы Армении»: ');
+(function(){var t='Здравствуйте! Я автор маршрута из гайда «Скалы Армении»: ';document.getElementById('waAuth2').href='https://wa.me/37491384038?text='+encodeURIComponent(t);document.getElementById('mailAuth').href='mailto:alextsiselsky@yandex.ru?subject='+encodeURIComponent('Гайд «Скалы Армении»: я автор маршрута')+'&body='+encodeURIComponent(t)})();
 (function(){var t='Гайд «Скалы Армении»: нашёл ошибку / новый маршрут: ';document.getElementById('waFoot2').href='https://wa.me/37491384038?text='+encodeURIComponent(t);document.getElementById('mailFoot').href='mailto:alextsiselsky@yandex.ru?subject='+encodeURIComponent('Гайд «Скалы Армении»: ошибка / новый маршрут')})();
 var ANAME={noravank:'в ущелье Нораванк',hell:'в Адском ущелье',yerevan:'на скалах Еревана',ohanavan:'в Оганаване'};
 document.getElementById('share').addEventListener('click',function(){var b=this,d={title:'Скалы Армении — гайдбук White Irbis',text:'Маршруты, координаты и авторы маршрутов по всей Армении',url:GUIDE_URL};
