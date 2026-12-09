@@ -20,8 +20,8 @@ def waT(ru, en, hy, label_ru, label_en, label_hy, cls='btn'):
 
 # ---------- 1. trust strip ----------
 trust = f'''<section class="trust">
-  <p class="lead">{T("Горные туры по Армении с профессиональными инструкторами: скалы, вершины, тропы и лыжи. Всё продумано — остаётся идти.",
-  "Mountain tours in Armenia with professional instructors: rock, summits, trails and skiing. Everything is taken care of — you just walk.",
+  <p class="lead">{T("Горные туры по Армении с профессиональными инструкторами: скалы, вершины, тропы и лыжи. Всё продумано, вам остаётся только идти.",
+  "Mountain tours in Armenia with professional instructors: rock, summits, trails and skiing. Everything is taken care of, you just walk.",
   "Լեռնային տուրեր Հայաստանում պրոֆեսիոնալ հրահանգիչների հետ՝ ժայռեր, գագաթներ, արահետներ և դահուկներ։ Ամեն ինչ մտածված է, մնում է քայլել։")}</p>
   <ul class="tf">
     <li><b>2003</b>{T("первая группа","first group","առաջին խումբը")}</li>
@@ -55,12 +55,20 @@ for a, b in DATES:
     rows.append(f'<li data-end="{b}"><span class="dd">{T(ru, en, hy)}{ny}</span><span class="dt">{T("7 дней / 6 ночей","7 days / 6 nights","7 օր / 6 գիշեր")}</span>{btn}</li>')
 dates = f'''<section class="sec" id="dates">
   <h2 class="sh">{T("Ближайшие выезды","Upcoming departures","Մոտակա մեկնումները")}</h2>
+  <div class="dep" style="margin-bottom:18px">
+    <a class="dep-h" href="avuts-tar/"><img src="img/cards/avuts-tar-ru.jpg" lang="ru" alt="Снегоступы и хинкали"><img src="img/cards/avuts-tar-en.jpg" lang="en" alt="Snowshoes and khinkali"><img src="img/cards/avuts-tar-hy.jpg" lang="hy" alt="Ձնաքայլեր և խինկալի"></a>
+    <div class="dep-b">
+      <div class="dep-t"><b>{T("Снегоступы и хинкали","Snowshoes and khinkali","Ձնաքայլեր և խինկալի")}</b><span class="pr">28 000 ֏<small>{T("с человека","per person","մեկ անձի համար")}</small></span></div>
+      <ul class="dl"><li data-end="2026-12-13"><span class="dd">{T("Вс, 13 декабря","Sun, 13 December","Կիր., դեկտեմբերի 13")}</span><span class="dt">{T("Из Гарни к монастырю Авуц Тар, потом хинкали","From Garni to Havuts Tar monastery, then khinkali","Գառնիից Հավուց Թառ վանք, հետո խինկալի")}</span><a class="btn sm" href="avuts-tar/">{T("Подробнее","Details","Մանրամասն")}</a></li></ul>
+      <p class="note">{T("Выезжаем в 9 утра, к шести вечера вернёмся в Ереван. Хотите в другой день? Смотрите","We leave at 9 am and are back in Yerevan by about 6 pm. Want another day? See","Մեկնում ենք առավոտյան 9-ին, երեկոյան 6-ին վերադառնում ենք Երևան։ Ուզո՞ւմ եք այլ օր։ Նայեք")} <a href="snegostupy/" style="color:#FAEB0F">{T("«Мы и снегоступы»","Us and snowshoes","«Մենք և ձնաքայլեր»")}</a></p>
+    </div>
+  </div>
   <div class="dep">
     <a class="dep-h" href="ski/"><img src="ski/img/three_top.jpg" alt="" style="object-position:50% 35%"></a>
     <div class="dep-b">
       <div class="dep-t"><b>{T("Горные лыжи с нуля","Skiing from scratch","Լեռնադահուկ զրոյից")}</b><span class="pr">{T("97 000 ₽","€1,055","426 000 ֏")}<small>{T("с человека · группа до 6","per person · up to 6 people","մեկ անձի համար · մինչև 6 հոգի")}</small></span></div>
       <ul class="dl">{''.join(rows)}</ul>
-      <p class="note">{T("Заезд в субботу. Другие туры — по запросу: подберём дату под вашу группу.","Arrivals on Saturdays. Other tours on request — we'll find a date for your group.","Ժամանումը՝ շաբաթ օրը։ Մյուս տուրերը՝ ըստ հարցման. կընտրենք ձեր խմբին հարմար օր։")}</p>
+      <p class="note">{T("Заезды по субботам. Другие туры по запросу, подберём дату под вашу группу.","Arrivals on Saturdays. Other tours on request, we'll find a date for your group.","Ժամանումը՝ շաբաթ օրը։ Մյուս տուրերը՝ ըստ հարցման. կընտրենք ձեր խմբին հարմար օր։")}</p>
     </div>
   </div>
 </section>'''
@@ -103,7 +111,7 @@ for img, vid, cap in G:
     tiles.append(f'<figure class="gi{" gv" if vid else ""}"><img src="{img}" alt="" loading="lazy">{v}<figcaption>{T(*cap)}</figcaption></figure>')
 gallery = f'''<section class="sec" id="gallery">
   <h2 class="sh">{T("Как это у нас","What it's like","Ինչպես է մեզ մոտ")}</h2>
-  <p class="sub">{T("Только наши фото и видео — с настоящих выездов.","Only our own photos and videos — from real trips.","Միայն մեր լուսանկարներն ու տեսանյութերը՝ իրական ելքերից։")}</p>
+  <p class="sub">{T("Только наши фото и видео с настоящих выездов.","Only our own photos and videos from real trips.","Միայն մեր լուսանկարներն ու տեսանյութերը՝ իրական ելքերից։")}</p>
   <div class="gal">{''.join(tiles)}</div>
 </section>'''
 
@@ -114,7 +122,7 @@ custom = f'''<section class="sec" id="custom">
   <h2 class="sh">{T("Не нашли подходящее?","Didn't find what you need?","Չգտա՞ք համապատասխանը")}</h2>
   <div class="xg">
     {card(("Индивидуально","Tailor-made","Անհատական"),
-          ("Соберём программу под вас: даты, маршрут, уровень, длительность. Семья или друзья — личный инструктор, своя машина и свой темп.","We'll build a programme around you: dates, route, level, length. Family or friends — a private instructor, your own vehicle and your own pace.","Կկազմենք ծրագիր ձեզ համար՝ ամսաթվեր, երթուղի, մակարդակ, տևողություն։ Ընտանիք կամ ընկերներ՝ անհատական հրահանգիչ, ձեր մեքենան և ձեր տեմպը։"),
+          ("Соберём программу под вас: даты, маршрут, уровень, длительность. Для семьи или друзей будет личный инструктор, своя машина и свой темп.","We'll build a programme around you: dates, route, level, length. For family or friends: a private instructor, your own vehicle and your own pace.","Կկազմենք ծրագիր ձեզ համար՝ ամսաթվեր, երթուղի, մակարդակ, տևողություն։ Ընտանիք կամ ընկերներ՝ անհատական հրահանգիչ, ձեր մեքենան և ձեր տեմպը։"),
           waT("Здравствуйте! Хочу индивидуальную программу.","Hello! I'd like a tailor-made programme.","Բարև։ Ուզում եմ անհատական ծրագիր։","Обсудить →","Let's talk →","Քննարկել →","lnk"))}
     {card(("Компании и клубы","Companies and clubs","Ընկերություններ և ակումբներ"),
           ("Корпоративный выезд, тимбилдинг или клубная поездка: восхождение, скалы, треккинг. Закрытая группа и программа под ваши задачи.","A corporate trip, team building or club outing: a summit, rock or trekking. A private group and a programme built around your goals.","Կորպորատիվ ելք, թիմային միջոցառում կամ ակումբային ճամփորդություն՝ վերելք, ժայռեր, արշավ։ Փակ խումբ և ծրագիր՝ ձեր նպատակներով։"),
@@ -129,8 +137,8 @@ custom = f'''<section class="sec" id="custom">
       <div>
         <span class="gk">{T("Подарочный сертификат","Gift certificate","Նվեր-վկայական")}</span>
         <b>{T("Подарите горы","Give the mountains","Նվիրեք լեռներ")}</b>
-        <p>{T("Сертификат на любой наш тур — на 5% дешевле цены тура. Именной, с датой на выбор: восхождение на Арагац, выходные на скалах, неделя на лыжах или Арарат.",
-              "A certificate for any of our tours — 5% off the tour price. Personalised, with the date of their choice: Aragats, a weekend on rock, a week of skiing or Ararat.",
+        <p>{T("Сертификат на любой наш тур, на 5% дешевле цены тура. Именной, с датой на выбор: восхождение на Арагац, выходные на скалах, неделя на лыжах или Арарат.",
+              "A certificate for any of our tours, 5% off the tour price. Personalised, with the date of their choice: Aragats, a weekend on rock, a week of skiing or Ararat.",
               "Վկայական մեր ցանկացած տուրի համար՝ տուրի գնից 5%-ով էժան։ Անվանական, ընտրովի ամսաթվով՝ Արագած, հանգստյան օրեր ժայռերին, դահուկային շաբաթ կամ Արարատ։")}</p>
       </div>
       <div class="gift-p"><span class="pct">−5%</span>{waT("Здравствуйте! Хочу подарочный сертификат.","Hello! I'd like a gift certificate.","Բարև։ Ուզում եմ նվեր-վկայական։","Хочу сертификат","Get a certificate","Ուզում եմ վկայական","btn dark")}</div>
@@ -146,7 +154,7 @@ custom = f'''<section class="sec" id="custom">
 # ---------- 6. FAQ ----------
 FAQ = [
  (("Нужен ли опыт?","Do I need experience?","Փորձ պե՞տք է"),
-  ("Для большинства туров — нет: на скалах и лыжах учим с нуля, в треккинге — темп для всех. Для Арагаца и Арарата техника не нужна, но нужна хорошая физическая форма.",
+  ("Для большинства туров не нужен. На скалах и лыжах учим с нуля, в треккинге идём в темпе, который подходит всем. Для Арагаца и Арарата техника не нужна, но нужна хорошая физическая форма.",
    "For most tours, no: we teach rock and skiing from scratch, and trekking goes at a pace for everyone. Aragats and Ararat need no technique, but you do need good fitness.",
    "Տուրերի մեծ մասի համար՝ ոչ. ժայռերին և դահուկներին սովորեցնում ենք զրոյից, արշավում տեմպը բոլորի համար է։ Արագածի և Արարատի համար տեխնիկա պետք չէ, բայց պետք է լավ ֆիզիկական պատրաստվածություն։")),
  (("Насколько это безопасно?","How safe is it?","Որքանո՞վ է անվտանգ"),
@@ -154,12 +162,12 @@ FAQ = [
    "Groups are led by professional instructors, and on rock there are always at least two. Gear is checked, and participant insurance is included in the price.",
    "Խմբերը առաջնորդում են պրոֆեսիոնալ հրահանգիչներ, ժայռերին նրանք միշտ առնվազն երկուսն են։ Հանդերձանքը ստուգված է, մասնակցի ապահովագրությունը ներառված է գնի մեջ։")),
  (("А если испортится погода?","What if the weather turns bad?","Իսկ եթե եղանակը վատանա՞"),
-  ("В горах решает погода. Если надо — меняем дни местами или вершину, чтобы вы получили лучший день, а не галочку.",
+  ("В горах решает погода. Если надо, меняем дни местами или вершину, чтобы вы получили лучший день, а не галочку.",
    "In the mountains the weather decides. When needed we swap days or the peak so you get the best day, not just a tick.",
    "Լեռներում եղանակն է որոշում։ Անհրաժեշտության դեպքում փոխում ենք օրերի հերթականությունը կամ գագաթը, որ ստանաք լավագույն օրը։")),
  (("Что взять с собой?","What should I bring?","Ի՞նչ վերցնել հետս"),
-  ("Техническое снаряжение даём мы. Список одежды и личных вещей пришлём после записи — он есть и на странице каждого тура.",
-   "We provide the technical gear. We'll send a list of clothing and personal items after you book — it's also on each tour page.",
+  ("Техническое снаряжение даём мы. Список одежды и личных вещей пришлём после записи, он есть и на странице каждого тура.",
+   "We provide the technical gear. We'll send a list of clothing and personal items after you book. It's also on each tour page.",
    "Տեխնիկական հանդերձանքը տալիս ենք մենք։ Հագուստի և անձնական իրերի ցանկը կուղարկենք գրանցվելուց հետո. այն կա նաև յուրաքանչյուր տուրի էջում։")),
  (("Как записаться?","How do I book?","Ինչպե՞ս գրանցվել"),
   ("Напишите в WhatsApp или Telegram: подберём тур и дату, ответим на вопросы, пришлём детали оплаты. Говорим по-русски, по-английски и по-армянски.",
@@ -178,7 +186,7 @@ guides = f'''<section class="sec" id="guides">
 
 contact = f'''<section class="cta-end" id="contact">
   <b>{T("Едем в горы?","Off to the mountains?","Գնո՞ւմ ենք լեռներ")}</b>
-  <p>{T("Напишите — подберём тур, дату и ответим на вопросы.","Message us — we'll pick a tour and a date and answer your questions.","Գրեք մեզ՝ կընտրենք տուր, ամսաթիվ և կպատասխանենք հարցերին։")}</p>
+  <p>{T("Напишите нам, подберём тур и дату и ответим на вопросы.","Message us and we'll pick a tour and a date and answer your questions.","Գրեք մեզ՝ կընտրենք տուր, ամսաթիվ և կպատասխանենք հարցերին։")}</p>
   <div class="row"><a class="btn dark" href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a class="btn dark" href="{TG}" target="_blank" rel="noopener">Telegram</a><a class="tel" href="tel:+37491470331">+374 91 470 331</a></div>
 </section>'''
 
@@ -325,6 +333,7 @@ JS = JS.replace('})();\n</script>', r'''  // gift certificate: turns by itself t
   // hide past departures
   var today=new Date().toISOString().slice(0,10);
   [].forEach.call(document.querySelectorAll('.dl li'),function(li){if(li.dataset.end<today)li.remove()});
+  [].forEach.call(document.querySelectorAll('.dep'),function(b){if(!b.querySelector('.dl li'))b.remove()});
   if(!document.querySelector('.dl li')){var d=document.getElementById('dates');if(d)d.remove()}
   // quick picker
   var pb=[].slice.call(document.querySelectorAll('.pick button')),cs=[].slice.call(document.querySelectorAll('a.c'));

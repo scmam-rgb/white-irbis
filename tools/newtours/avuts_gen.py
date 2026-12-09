@@ -8,7 +8,7 @@ def t(ru, en, hy):
     return f'<span lang="ru">{ru}</span><span lang="en">{en}</span><span lang="hy">{hy}</span>'
 
 head = src[:src.find('<body')]
-desc = 'Снегоступы и хинкали, 13 декабря: от Симфонии камней через Азат к монастырю Авуц Тар в Хосровском заповеднике. Трансфер, билеты в заповедник, снегоступы, чай, проводник и хинкали — 28 000 ֏.'
+desc = 'Снегоступы и хинкали, 13 декабря: от Симфонии камней через Азат к монастырю Авуц Тар в Хосровском заповеднике. Дорога, билеты в заповедник, снегоступы, чай, проводник и хинкали, 28 000 ֏.'
 head = re.sub(r'<title>.*?</title>', '<title>Снегоступы и хинкали · Авуц Тар — White Irbis</title>', head)
 head = re.sub(r'(og:title" content=")[^"]*', r'\1Снегоступы и хинкали · 13 декабря — White Irbis', head)
 head = re.sub(r'(og:description" content=")[^"]*', r'\1' + desc, head)
@@ -40,7 +40,7 @@ body = f"""
 
 <section class="facts"><div class="wrap"><dl>
   <div><dt>{t("Когда", "When", "Երբ")}</dt><dd>{t("Вс, 13 декабря", "Sun, 13 Dec", "Կիր., դեկտ. 13")}</dd></div>
-  <div><dt>{t("Время", "Time", "Ժամ")}</dt><dd>{t("09:00 – ~18:00", "09:00 – ~18:00", "09:00 – ~18:00")}</dd></div>
+  <div><dt>{t("Время", "Time", "Ժամ")}</dt><dd>{t("С 9:00 до 18:00", "9:00 to 18:00", "9:00-ից 18:00")}</dd></div>
   <div><dt>{t("Маршрут", "Route", "Երթուղի")}</dt><dd>{t("Простой", "Easy", "Հեշտ")}</dd></div>
   <div><dt>{t("Опыт", "Experience", "Փորձ")}</dt><dd>{t("Не нужен", "Not needed", "Պետք չէ")}</dd></div>
 </dl></div></section>
@@ -61,10 +61,10 @@ body = f"""
   <h2 class="h2">{t("Воскресенье, 13 декабря", "Sunday, 13 December", "Կիրակի, դեկտեմբերի 13")}</h2>
   <ul class="plan">
     <li><b>09:00</b><span>{t("Сбор и выезд от Megamall Armenia (проспект Гая, 16, Нор-Норк), дорога до Гарни около 45 минут", "Meet and leave from Megamall Armenia (16 Gai Ave, Nor Nork), about 45 minutes' drive to Garni", "Հավաք և մեկնում Megamall Armenia-ից (Գայի պողոտա 16, Նոր Նորք), մինչև Գառնի՝ մոտ 45 րոպե")}</span></li>
-    <li><b>{t("Утро", "Morning", "Առավոտ")}</b><span>{t("Гарни: спуск к Симфонии камней, мост через Азат, надеваем снегоступы", "Garni: down to the Symphony of Stones, across the Azat bridge, snowshoes on", "Գառնի. իջնում ենք Քարերի սիմֆոնիա, անցնում Ազատի կամուրջը, հագնում ձնաքայլերը")}</span></li>
-    <li><b>{t("День", "Midday", "Ցերեկ")}</b><span>{t("Подъём в Хосровский заповедник и тропа над ущельем к монастырю Авуц Тар, привал с горячим чаем", "Up into the Khosrov reserve and along the gorge to Havuts Tar, tea stop", "Բարձրացում Խոսրովի արգելոց և արահետ կիրճի վերևով դեպի Հավուց Թառ, դադար տաք թեյով")}</span></li>
+    <li><b>{t("Утро", "Morning", "Առավոտ")}</b><span>{t("В Гарни спускаемся к Симфонии камней, переходим Азат по мосту и надеваем снегоступы", "In Garni we walk down to the Symphony of Stones, cross the Azat and put on snowshoes", "Գառնիում իջնում ենք Քարերի սիմֆոնիա, կամրջով անցնում Ազատը և հագնում ձնաքայլերը")}</span></li>
+    <li><b>{t("День", "Midday", "Ցերեկ")}</b><span>{t("Поднимаемся в Хосровский заповедник и идём над ущельем до монастыря Авуц Тар. По дороге привал с горячим чаем", "We climb into the Khosrov reserve and walk above the gorge to Havuts Tar, with a hot tea stop on the way", "Բարձրանում ենք Խոսրովի արգելոց և կիրճի վերևով գնում մինչև Հավուց Թառ վանք։ Ճանապարհին դադար ենք անում տաք թեյով")}</span></li>
     <li><b>{t("После", "After", "Հետո")}</b><span>{t("Спускаемся и едем есть хинкали", "Back down and off for khinkali", "Իջնում ենք և գնում խինկալի ուտելու")}</span></li>
-    <li><b>~18:00</b><span>{t("Возвращение в Ереван (время ориентировочное)", "Back in Yerevan (approximate)", "Վերադարձ Երևան (մոտավոր)")}</span></li>
+    <li><b>18:00</b><span>{t("Примерно к этому времени возвращаемся в Ереван", "Around this time we are back in Yerevan", "Մոտավորապես այս ժամին վերադառնում ենք Երևան")}</span></li>
   </ul>
   <div class="gal">
     <img src="../snegostupy/img/putting_on.jpg" alt="Проводник помогает надеть снегоступы" loading="lazy">
@@ -84,13 +84,13 @@ body = f"""
       <li>{t("Билеты в Хосровский заповедник", "Khosrov reserve entry tickets", "Խոսրովի արգելոցի մուտքի տոմսեր")}</li>
       <li>{t("Горячий чай на маршруте", "Hot tea on the trail", "Տաք թեյ երթուղում")}</li>
       <li>{t("Хинкали после маршрута", "Khinkali after the walk", "Խինկալի երթուղուց հետո")}</li>
-      <li>{t("Проводник White Irbis на всём маршруте", "A White Irbis guide for the whole route", "White Irbis-ի գիդը ամբողջ երթուղում")}</li>
+      <li>{t("Проводник White Irbis, который весь день с группой", "A White Irbis guide with the group all day", "White Irbis-ի գիդը, որը ամբողջ օրը խմբի հետ է")}</li>
     </ul></div>
     <div class="no"><h3>{t("Взять с собой", "Bring", "Վերցրեք ձեզ հետ")}</h3><ul>
       <li>{t("Тёплую одежду, защищающую от снега и ветра", "Warm clothes that keep out snow and wind", "Տաք հագուստ՝ ձյունից և քամուց պաշտպանող")}</li>
       <li>{t("Непромокаемые ботинки и гамаши (бахилы) от снега", "Waterproof boots and snow gaiters", "Անջրանցիկ կոշիկներ և ձյան գետրեր")}</li>
       <li>{t("Шапку, перчатки, солнцезащитные очки", "Hat, gloves, sunglasses", "Գլխարկ, ձեռնոցներ, արևային ակնոց")}</li>
-      <li>{t("Паспорт или ID: на входе в заповедник группу регистрируют", "Passport or ID: groups register at the reserve entrance", "Անձնագիր կամ ID. արգելոցի մուտքի մոտ խումբը գրանցվում է")}</li>
+      <li>{t("Паспорт или ID, на входе в заповедник записывают группу", "Passport or ID, the reserve registers groups at the entrance", "Անձնագիր կամ ID, արգելոցի մուտքի մոտ խումբը գրանցում են")}</li>
     </ul></div>
   </div>
 </div></section>
@@ -100,8 +100,8 @@ body = f"""
     <span class="eyebrow" style="color:var(--eye-ink)">{t("Цена", "Price", "Գին")}</span>
     <div class="big">{price}<small>{t("с человека", "per person", "մեկ անձի համար")}<span class="fx" style="display:block;font-family:var(--body);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.8;margin-top:8px">{t("≈ 6 400 ₽ · ≈ €65", "≈ €65 · ≈ 6,400 ₽", "≈ 6 400 ₽ · ≈ €65")}</span></small></div>
     <ul>
-      <li><b>{t("Воскресенье, 13 декабря, 09:00 – ~18:00", "Sunday 13 December, 09:00 – ~18:00", "Կիրակի, դեկտեմբերի 13, 09:00 – ~18:00")}</b></li>
-      <li>{t("Трансфер, билеты в заповедник, снегоступы, палки, чай, хинкали и проводник включены", "Transfer, reserve tickets, snowshoes, poles, tea, khinkali and guide included", "Տրանսֆերը, արգելոցի տոմսերը, ձնաքայլերը, ձողերը, թեյը, խինկալին և գիդը ներառված են")}</li>
+      <li><b>{t("Воскресенье, 13 декабря, с 9 утра примерно до 6 вечера", "Sunday 13 December, from 9 am to about 6 pm", "Կիրակի, դեկտեմբերի 13, առավոտյան 9-ից մինչև երեկոյան մոտ 6-ը")}</b></li>
+      <li>{t("В цену уже входят дорога, билеты в заповедник, снегоступы с палками, чай, хинкали и проводник", "The price already covers transport, reserve tickets, snowshoes and poles, tea, khinkali and the guide", "Գնի մեջ արդեն ներառված են ճանապարհը, արգելոցի տոմսերը, ձնաքայլերն ու ձողերը, թեյը, խինկալին և գիդը")}</li>
       <li>{t("Старт от Megamall Armenia, Нор-Норк", "Start at Megamall Armenia, Nor Nork", "Մեկնարկ Megamall Armenia-ից, Նոր Նորք")}</li>
     </ul>
   </div>
@@ -109,10 +109,11 @@ body = f"""
     <h3>{t("Идёте с нами?", "Coming along?", "Գալի՞ս եք մեզ հետ")}</h3>
     <p>{t("Пишите, запишем и ответим на вопросы.", "Message us to book or ask anything.", "Գրեք մեզ՝ կգրանցենք և կպատասխանենք հարցերին։")}</p>
     {WA}
+    <p style="margin-top:16px;font-size:15px;opacity:.85">{t("Не подходит дата? Соберём группу на другой день:", "Date doesn't work? We'll put a group together on another day:", "Ամսաթիվը չի՞ համապատասխանում։ Կհավաքենք խումբ այլ օրով՝")} <a href="../snegostupy/" style="color:#FAEB0F">{t("Мы и снегоступы →", "Us and snowshoes →", "Մենք և ձնաքայլեր →")}</a></p>
   </div>
 </div></section>
 
-<footer><div class="wrap">White Irbis · whiteirbis.am · +374 91 470 331<br>{t("Ещё у нас: ", "Also from us: ", "Նաև մեզ մոտ՝ ")}<a href="../snegostupy/">{t("Мы и снегоступы", "Us and snowshoes", "Մենք և ձնաքայլեր")}</a> · <a href="../gornolyzhka/">{t("Горнолыжка в субботу", "Saturday ski day", "Դահուկներ շաբաթ օրը")}</a><br>{t("Фото и видео — архив White Irbis.", "Photos and video from the White Irbis archive.", "Լուսանկարներն ու տեսանյութը White Irbis-ի արխիվից են։")}</div></footer>
+<footer><div class="wrap">White Irbis · whiteirbis.am · +374 91 470 331<br>{t("Ещё у нас: ", "Also from us: ", "Նաև մեզ մոտ՝ ")}<a href="../snegostupy/">{t("Мы и снегоступы", "Us and snowshoes", "Մենք և ձնաքայլեր")}</a> · <a href="../gornolyzhka/">{t("Горнолыжка в субботу", "Saturday ski day", "Դահուկներ շաբաթ օրը")}</a><br>{t("Фото и видео из архива White Irbis.", "Photos and video from the White Irbis archive.", "Լուսանկարներն ու տեսանյութը White Irbis-ի արխիվից են։")}</div></footer>
 
 """
 script = script.replace("{ru:'Здравствуйте! Хочу на Долма-тур 15 ноября',en:'Hi! I would like to join the Dolma tour on 15 November',hy:'Բարև Ձեզ։ Ուզում եմ մասնակցել Տոլմա-տուրին նոյեմբերի 15-ին'}",
