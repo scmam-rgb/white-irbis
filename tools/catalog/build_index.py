@@ -67,7 +67,7 @@ dates = f'''<section class="sec" id="dates">
   </div>
   <div class="dep face bk" aria-hidden="true">
     <span class="gk">{T("Снегоступы и хинкали · вс, 13 декабря","Snowshoes and khinkali · Sun, 13 Dec","Ձնաքայլեր և խինկալի · կիր., դեկտ. 13")}</span>
-    <div class="gw"><b class="gr on">{T("Уже в это воскресенье!","This Sunday!","Արդեն այս կիրակի")}</b><b class="gr">{T("Хинкали включены 🥟","Khinkali included 🥟","Խինկալին ներառված է 🥟")}</b><b class="gr">{T("Снегоступы дадим ❄️","Snowshoes provided ❄️","Ձնաքայլերը մերն են ❄️")}</b><b class="gr">{T("Ходим по снегу, греемся хинкали","Walk in the snow, warm up with khinkali","Քայլում ենք ձյան վրա, տաքանում խինկալիով")}</b></div>
+    <div class="gw"><b class="gr on">{T("Уже в это воскресенье!","This Sunday!","Արդեն այս կիրակի")}</b><b class="gr">{T("Симфония камней и Авуц Тар","Symphony of Stones and Havuts Tar","Քարերի սիմֆոնիա և Հավուց Թառ")}</b><b class="gr">{T("Снегоступы дадим ❄️","Snowshoes provided ❄️","Ձնաքայլերը մերն են ❄️")}</b><b class="gr">{T("Гуляем по снегу, греемся хинкали","Snow walks, warm khinkali","Քայլում ենք ձյան վրա, տաքանում խինկալիով")}</b></div>
     <div class="bk-a">{waT("Здравствуйте! Хочу на «Снегоступы и хинкали» 13 декабря.","Hello! I'd like to join \"Snowshoes and khinkali\" on 13 December.","Բարև։ Ուզում եմ միանալ «Ձնաքայլեր և խինկալի»-ին դեկտեմբերի 13-ին։","Записаться","Book","Գրանցվել","btn")}<a class="btn ghost" href="avuts-tar/">{T("Подробнее","Details","Մանրամասն")}</a></div>
   </div>
    </div>
@@ -310,6 +310,7 @@ footer{color:var(--mut);margin-bottom:80px}
 .dflip .face{border:3px solid var(--y);box-shadow:0 0 0 1px rgba(250,235,15,.25),0 18px 40px rgba(0,0,0,.35)}
 .dflip .bk{gap:6px;padding:26px 20px}
 .dflip .bk .gk{margin-top:0}
+.dflip .gw .gr{font-size:clamp(30px,4.2vw,54px)!important;line-height:1.1}
 .bk-a{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--mut)}
 @media(prefers-reduced-motion:reduce){.gi video{display:none}}
