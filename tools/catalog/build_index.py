@@ -55,13 +55,22 @@ for a, b in DATES:
     rows.append(f'<li data-end="{b}"><span class="dd">{T(ru, en, hy)}{ny}</span><span class="dt">{T("7 дней / 6 ночей","7 days / 6 nights","7 օր / 6 գիշեր")}</span>{btn}</li>')
 dates = f'''<section class="sec" id="dates">
   <h2 class="sh">{T("Ближайшие выезды","Upcoming departures","Մոտակա մեկնումները")}</h2>
-  <div class="dep" style="margin-bottom:18px">
+  <div class="flip dflip" id="soonflip" tabindex="0" aria-label="Snowshoes and khinkali">
+   <div class="fl-in">
+  <div class="dep face fr">
     <a class="dep-h" href="avuts-tar/"><img src="img/cards/avuts-tar-ru.jpg" lang="ru" alt="Снегоступы и хинкали"><img src="img/cards/avuts-tar-en.jpg" lang="en" alt="Snowshoes and khinkali"><img src="img/cards/avuts-tar-hy.jpg" lang="hy" alt="Ձնաքայլեր և խինկալի"></a>
     <div class="dep-b">
       <div class="dep-t"><b>{T("Снегоступы и хинкали","Snowshoes and khinkali","Ձնաքայլեր և խինկալի")}</b><span class="pr">28 000 ֏<small>{T("с человека","per person","մեկ անձի համար")}</small></span></div>
       <ul class="dl"><li data-end="2026-12-13"><span class="dd">{T("Вс, 13 декабря","Sun, 13 December","Կիր., դեկտեմբերի 13")}</span><span class="dt">{T("Из Гарни к монастырю Авуц Тар, потом хинкали","From Garni to Havuts Tar monastery, then khinkali","Գառնիից Հավուց Թառ վանք, հետո խինկալի")}</span><a class="btn sm" href="avuts-tar/">{T("Подробнее","Details","Մանրամասն")}</a></li></ul>
       <p class="note">{T("Выезжаем в 9 утра, к шести вечера вернёмся в Ереван. Хотите в другой день? Смотрите","We leave at 9 am and are back in Yerevan by about 6 pm. Want another day? See","Մեկնում ենք առավոտյան 9-ին, երեկոյան 6-ին վերադառնում ենք Երևան։ Ուզո՞ւմ եք այլ օր։ Նայեք")} <a href="snegostupy/" style="color:#FAEB0F">{T("«Мы и снегоступы»","Us and snowshoes","«Մենք և ձնաքայլեր»")}</a></p>
     </div>
+  </div>
+  <div class="dep face bk" aria-hidden="true">
+    <span class="gk">{T("Снегоступы и хинкали · вс, 13 декабря","Snowshoes and khinkali · Sun, 13 Dec","Ձնաքայլեր և խինկալի · կիր., դեկտ. 13")}</span>
+    <div class="gw"><b class="gr on">{T("Уже в это воскресенье!","This Sunday!","Արդեն այս կիրակի")}</b><b class="gr">{T("Хинкали включены 🥟","Khinkali included 🥟","Խինկալին ներառված է 🥟")}</b><b class="gr">{T("Снегоступы дадим ❄️","Snowshoes provided ❄️","Ձնաքայլերը մերն են ❄️")}</b><b class="gr">{T("Зима, горы и горячий чай","Winter, mountains and hot tea","Ձմեռ, լեռներ և տաք թեյ")}</b></div>
+    <div class="bk-a">{waT("Здравствуйте! Хочу на «Снегоступы и хинкали» 13 декабря.","Hello! I'd like to join \"Snowshoes and khinkali\" on 13 December.","Բարև։ Ուզում եմ միանալ «Ձնաքայլեր և խինկալի»-ին դեկտեմբերի 13-ին։","Записаться","Book","Գրանցվել","btn")}<a class="btn ghost" href="avuts-tar/">{T("Подробнее","Details","Մանրամասն")}</a></div>
+  </div>
+   </div>
   </div>
   <div class="dep">
     <a class="dep-h" href="ski/"><img src="ski/img/three_top.jpg" alt="" style="object-position:50% 35%"></a>
@@ -297,6 +306,12 @@ footer{color:var(--mut);margin-bottom:80px}
 .turn{position:absolute;right:14px;top:10px;font-size:20px;opacity:.55}
 .flip:focus-visible .face{outline:2px solid var(--y);outline-offset:4px}
 @media(max-width:760px){.gl{columns:1}}
+.dflip{margin:0 0 18px}
+.dflip .face{border:3px solid var(--y);box-shadow:0 0 0 1px rgba(250,235,15,.25),0 18px 40px rgba(0,0,0,.35)}
+.dflip .bk{gap:6px;padding:26px 20px}
+.dflip .bk .gk{margin-top:0}
+.bk-a{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--mut)}
 @media(prefers-reduced-motion:reduce){.gi video{display:none}}
 .tf li{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .fedl img{max-width:100%;height:auto;max-height:34px}
@@ -319,7 +334,7 @@ a.gb b{font-size:clamp(32px,3.9vw,48px)}
 JS = rd('script.js.html').replace("var links=[].slice.call(document.querySelectorAll('a.c,a.gb,a.about'));",
   "var links=[].slice.call(document.querySelectorAll('a.c,a.gb,a.about,a.dep-h'));")
 JS = JS.replace('})();\n</script>', r'''  // gift certificate: turns by itself to a greeting; hover/tap shows the offer
-  var fl=document.getElementById('gift');
+  [].forEach.call(document.querySelectorAll('.flip'),function(fl){
   if(fl){var gr=[].slice.call(fl.querySelectorAll('.gr')),gi=0,hold=0,hov=false,vis=false;
     var flip=function(f){if(f&&!fl.classList.contains('flipped')){gr[gi].classList.remove('on');gi=(gi+1)%gr.length;gr[gi].classList.add('on')}
       fl.classList.toggle('flipped',f);fl.querySelector('.fr').setAttribute('aria-hidden',f);fl.querySelector('.bk').setAttribute('aria-hidden',!f)};
@@ -329,11 +344,11 @@ JS = JS.replace('})();\n</script>', r'''  // gift certificate: turns by itself t
     fl.addEventListener('focusin',function(){flip(false);hold=Date.now()+12000});
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.3}).observe(fl);else vis=true;
     (function tick(){var f=fl.classList.contains('flipped');if(vis&&!hov&&Date.now()>hold){flip(!f);f=!f}setTimeout(tick,f?2000:4000)})();
-  }
+  }});
   // hide past departures
   var today=new Date().toISOString().slice(0,10);
   [].forEach.call(document.querySelectorAll('.dl li'),function(li){if(li.dataset.end<today)li.remove()});
-  [].forEach.call(document.querySelectorAll('.dep'),function(b){if(!b.querySelector('.dl li'))b.remove()});
+  [].forEach.call(document.querySelectorAll('.dep:not(.bk)'),function(b){if(!b.querySelector('.dl li'))(b.closest('.dflip')||b).remove()});
   if(!document.querySelector('.dl li')){var d=document.getElementById('dates');if(d)d.remove()}
   // quick picker
   var pb=[].slice.call(document.querySelectorAll('.pick button')),cs=[].slice.call(document.querySelectorAll('a.c'));
