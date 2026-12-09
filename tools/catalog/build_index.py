@@ -58,7 +58,7 @@ dates = f'''<section class="sec" id="dates">
   <div class="flip dflip" id="soonflip" tabindex="0" aria-label="Snowshoes and khinkali">
    <div class="fl-in">
   <div class="dep face fr">
-    <a class="dep-h" href="avuts-tar/"><img src="img/cards/avuts-tar-photo.jpg" alt="" style="object-position:62% 30%"></a>
+    <a class="dep-h" href="avuts-tar/"><img src="img/cards/avuts-tar-photo.jpg" alt="" style="aspect-ratio:4/3;height:auto;object-position:50% 50%"></a>
     <div class="dep-b">
       <div class="dep-t"><b>{T("Снегоступы и хинкали","Snowshoes and khinkali","Ձնաքայլեր և խինկալի")}</b><span class="pr">28 000 ֏<small>{T("с человека","per person","մեկ անձի համար")}</small></span></div>
       <ul class="dl"><li data-end="2026-12-13"><span class="dd">{T("Вс, 13 декабря","Sun, 13 December","Կիր., դեկտեմբերի 13")}</span><span class="dt">{T("Из Гарни к монастырю Авуц Тар, потом хинкали","From Garni to Havuts Tar monastery, then khinkali","Գառնիից Հավուց Թառ վանք, հետո խինկալի")}</span><a class="btn sm" href="avuts-tar/">{T("Подробнее","Details","Մանրամասն")}</a></li></ul>
