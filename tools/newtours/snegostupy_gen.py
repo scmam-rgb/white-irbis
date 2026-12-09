@@ -48,7 +48,7 @@ body = f"""
 <section id="soon" style="padding:40px 0 8px"><div class="wrap">
   <span class="eyebrow">{t("Ближайшие выходы", "Upcoming trips", "Մոտակա արշավները")}</span>
   <a class="soon" href="../avuts-tar/" data-end="2026-12-13">
-    <img src="../img/cards/avuts-tar-ru.jpg" lang="ru" alt=""><img src="../img/cards/avuts-tar-en.jpg" lang="en" alt=""><img src="../img/cards/avuts-tar-hy.jpg" lang="hy" alt="">
+    <img src="../img/cards/avuts-tar-photo.jpg" alt="" style="object-position:62% 30%">
     <span class="sb"><b>{t("Вс, 13 декабря · Снегоступы и хинкали", "Sun, 13 December · Snowshoes and khinkali", "Կիր., դեկտեմբերի 13 · Ձնաքայլեր և խինկալի")}</b>
     <span>{t("Идём из Гарни по краю ущелья Азата к монастырю Авуц Тар, а после спуска едим хинкали. Сбор в 9:00 у Мегамолла в Нор-Норке.", "We walk from Garni along the rim of the Azat gorge to Havuts Tar monastery, and have khinkali once we are back down. Meet at 9:00 at Megamall in Nor Nork.", "Գառնիից Ազատի կիրճի եզրով գնում ենք Հավուց Թառ վանք, իսկ իջնելուց հետո խինկալի ենք ուտում։ Հավաքը 9:00-ին Մեգամոլի մոտ է, Նոր Նորքում։")}</span>
     <span class="sp">28 000 ֏ · {t("подробнее →", "details →", "մանրամասն →")}</span></span>
