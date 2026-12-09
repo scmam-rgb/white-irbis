@@ -67,7 +67,7 @@ dates = f'''<section class="sec" id="dates">
   </div>
   <div class="dep face bk" aria-hidden="true">
     <span class="gk">{T("Снегоступы и хинкали · вс, 13 декабря","Snowshoes and khinkali · Sun, 13 Dec","Ձնաքայլեր և խինկալի · կիր., դեկտ. 13")}</span>
-    <div class="gw"><b class="gr on">{T("Уже в это воскресенье!","This Sunday!","Արդեն այս կիրակի")}</b><b class="gr">{T("Хинкали включены 🥟","Khinkali included 🥟","Խինկալին ներառված է 🥟")}</b><b class="gr">{T("Снегоступы дадим ❄️","Snowshoes provided ❄️","Ձնաքայլերը մերն են ❄️")}</b><b class="gr">{T("Зима, горы и горячий чай","Winter, mountains and hot tea","Ձմեռ, լեռներ և տաք թեյ")}</b></div>
+    <div class="gw"><b class="gr on">{T("Уже в это воскресенье!","This Sunday!","Արդեն այս կիրակի")}</b><b class="gr">{T("Хинкали включены 🥟","Khinkali included 🥟","Խինկալին ներառված է 🥟")}</b><b class="gr">{T("Снегоступы дадим ❄️","Snowshoes provided ❄️","Ձնաքայլերը մերն են ❄️")}</b><b class="gr">{T("Ходим по снегу, греемся хинкали","Walk in the snow, warm up with khinkali","Քայլում ենք ձյան վրա, տաքանում խինկալիով")}</b></div>
     <div class="bk-a">{waT("Здравствуйте! Хочу на «Снегоступы и хинкали» 13 декабря.","Hello! I'd like to join \"Snowshoes and khinkali\" on 13 December.","Բարև։ Ուզում եմ միանալ «Ձնաքայլեր և խինկալի»-ին դեկտեմբերի 13-ին։","Записаться","Book","Գրանցվել","btn")}<a class="btn ghost" href="avuts-tar/">{T("Подробнее","Details","Մանրամասն")}</a></div>
   </div>
    </div>
