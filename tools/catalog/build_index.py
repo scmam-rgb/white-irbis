@@ -55,23 +55,6 @@ for a, b in DATES:
     rows.append(f'<li data-end="{b}"><span class="dd">{T(ru, en, hy)}{ny}</span><span class="dt">{T("7 дней / 6 ночей","7 days / 6 nights","7 օր / 6 գիշեր")}</span>{btn}</li>')
 dates = f'''<section class="sec" id="dates">
   <h2 class="sh">{T("Ближайшие выезды","Upcoming departures","Մոտակա մեկնումները")}</h2>
-  <div class="flip dflip" id="soonflip" tabindex="0" aria-label="Snowshoes and khinkali">
-   <div class="fl-in">
-  <div class="dep face fr">
-    <a class="dep-h" href="avuts-tar/"><img src="img/cards/avuts-tar-photo.jpg" alt="" style="aspect-ratio:4/3;height:auto;object-position:50% 50%"></a>
-    <div class="dep-b">
-      <div class="dep-t"><b>{T("Снегоступы и хинкали","Snowshoes and khinkali","Ձնաքայլեր և խինկալի")}</b><span class="pr">28 000 ֏<small>{T("с человека","per person","մեկ անձի համար")}</small></span></div>
-      <ul class="dl"><li data-end="2026-12-13"><span class="dd">{T("Вс, 13 декабря","Sun, 13 December","Կիր., դեկտեմբերի 13")}</span><span class="dt">{T("Из Гарни к монастырю Авуц Тар, потом хинкали","From Garni to Havuts Tar monastery, then khinkali","Գառնիից Հավուց Թառ վանք, հետո խինկալի")}</span><a class="btn sm" href="avuts-tar/">{T("Подробнее","Details","Մանրամասն")}</a></li></ul>
-      <p class="note">{T("Выезжаем в 9 утра, к шести вечера вернёмся в Ереван. Хотите в другой день? Смотрите","We leave at 9 am and are back in Yerevan by about 6 pm. Want another day? See","Մեկնում ենք առավոտյան 9-ին, երեկոյան 6-ին վերադառնում ենք Երևան։ Ուզո՞ւմ եք այլ օր։ Նայեք")} <a href="snegostupy/" style="color:#FAEB0F">{T("«Мы и снегоступы»","Us and snowshoes","«Մենք և ձնաքայլեր»")}</a></p>
-    </div>
-  </div>
-  <div class="dep face bk" aria-hidden="true">
-    <span class="gk">{T("Снегоступы и хинкали · вс, 13 декабря","Snowshoes and khinkali · Sun, 13 Dec","Ձնաքայլեր և խինկալի · կիր., դեկտ. 13")}</span>
-    <div class="gw"><b class="gr on">{T("Уже в это воскресенье!","This Sunday!","Արդեն այս կիրակի")}</b><b class="gr">{T("Симфония камней и Авуц Тар","Symphony of Stones and Havuts Tar","Քարերի սիմֆոնիա և Հավուց Թառ")}</b><b class="gr">{T("Снегоступы дадим ❄️","Snowshoes provided ❄️","Ձնաքայլերը մերն են ❄️")}</b><b class="gr">{T("Гуляем по снегу, греемся хинкали","Snow walks, warm khinkali","Քայլում ենք ձյան վրա, տաքանում խինկալիով")}</b></div>
-    <div class="bk-a">{waT("Здравствуйте! Хочу на «Снегоступы и хинкали» 13 декабря.","Hello! I'd like to join \"Snowshoes and khinkali\" on 13 December.","Բարև։ Ուզում եմ միանալ «Ձնաքայլեր և խինկալի»-ին դեկտեմբերի 13-ին։","Записаться","Book","Գրանցվել","btn")}<a class="btn ghost" href="avuts-tar/">{T("Подробнее","Details","Մանրամասն")}</a></div>
-  </div>
-   </div>
-  </div>
   <div class="dep">
     <a class="dep-h" href="ski/"><img src="ski/img/three_top.jpg" alt="" style="object-position:50% 35%"></a>
     <div class="dep-b">

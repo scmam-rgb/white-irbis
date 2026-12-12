@@ -45,16 +45,6 @@ body = f"""
   <div><dt>{t("Опыт", "Experience", "Փորձ")}</dt><dd>{t("Не нужен", "Not needed", "Պետք չէ")}</dd></div>
 </dl></div></section>
 
-<section id="soon" style="padding:40px 0 8px"><div class="wrap">
-  <span class="eyebrow">{t("Ближайшие выходы", "Upcoming trips", "Մոտակա արշավները")}</span>
-  <a class="soon" href="../avuts-tar/" data-end="2026-12-13">
-    <img src="../img/cards/avuts-tar-photo.jpg" alt="" style="aspect-ratio:4/3;height:auto;object-position:50% 50%">
-    <span class="sb"><b>{t("Вс, 13 декабря · Снегоступы и хинкали", "Sun, 13 December · Snowshoes and khinkali", "Կիր., դեկտեմբերի 13 · Ձնաքայլեր և խինկալի")}</b>
-    <span>{t("Идём из Гарни по краю ущелья Азата к монастырю Авуц Тар, а после спуска едим хинкали. Сбор в 9:00 у Мегамолла в Нор-Норке.", "We walk from Garni along the rim of the Azat gorge to Havuts Tar monastery, and have khinkali once we are back down. Meet at 9:00 at Megamall in Nor Nork.", "Գառնիից Ազատի կիրճի եզրով գնում ենք Հավուց Թառ վանք, իսկ իջնելուց հետո խինկալի ենք ուտում։ Հավաքը 9:00-ին Մեգամոլի մոտ է, Նոր Նորքում։")}</span>
-    <span class="sp">28 000 ֏ · {t("подробнее →", "details →", "մանրամասն →")}</span></span>
-  </a>
-  <p class="soon-n">{t("Хотите в другой день или по другому маршруту? Напишите нам, соберём группу.", "Want another day or another route? Message us and we'll put a group together.", "Ուզո՞ւմ եք այլ օր կամ այլ երթուղի։ Գրեք մեզ, խումբ կհավաքենք։")}</p>
-</div></section>
 
 <section class="next" id="video"><div class="wrap">
   <figure class="reel"><video src="vid/walk2.mp4" poster="img/walk2_p.jpg" controls muted playsinline loop preload="metadata"></video></figure>
