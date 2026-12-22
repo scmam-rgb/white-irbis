@@ -30,7 +30,7 @@ body = f'''
   <div class="hero-media" aria-hidden="true"><img src="img/hero.jpg" alt="" style="object-position:50% 50%"><video src="vid/hero.mp4" muted loop playsinline preload="metadata"></video></div>
   <div class="wrap">
     <span class="alt">{t("Из Еревана · 1 день · ближайший выезд вс, 27 декабря", "From Yerevan · 1 day · next trip Sun, 27 December", "Երևանից · 1 օր · մոտակա մեկնումը՝ կիրակի, դեկտեմբերի 27")}</span>
-    <h1>{t("Выхи <em>на лыжах</em>", "Weekend <em>on skis</em>", "Հանգստյան օր <em>դահուկներով</em>")}</h1>
+    <h1>{t("Выхи<br><em>на лыжах</em>", "Weekend<br><em>on skis</em>", "Հանգստյան օր<br><em>դահուկներով</em>")}</h1>
     <p class="sub">{t("Ski, Snow &amp; Sky. Утром забираем из Еревана, весь день на склоне Myler с гидом White Irbis, вечером привозим домой. Поможем со снаряжением, всё покажем и объясним, а новичков запишем к профессиональному инструктору.",
                     "Ski, Snow &amp; Sky. We pick you up in Yerevan in the morning, spend the day on the Myler slopes with a White Irbis guide and bring you home in the evening. We help with gear, show you around, and book beginners with a professional instructor.",
                     "Ski, Snow &amp; Sky։ Առավոտյան վերցնում ենք Երևանից, ամբողջ օրը Myler-ի լանջին՝ White Irbis-ի գիդի հետ, երեկոյան բերում ենք տուն։ Կօգնենք հանդերձանքի հարցում, ամեն ինչ ցույց կտանք, իսկ սկսնակներին կգրանցենք պրոֆեսիոնալ հրահանգչի մոտ։")}</p>
